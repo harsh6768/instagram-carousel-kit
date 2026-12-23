@@ -66,7 +66,7 @@ summary{cursor:pointer}details code{margin-top:10px;font-size:14px!important}
 <div class="field"><div><h2>Mascot</h2><output id="v-pet"></output><button id="random">Shuffle</button></div><div class="pets" id="pet"></div></div>
 <div class="field" id="colourbox"><div><h2>Colour</h2><output id="v-colour"></output></div><div id="colour"></div></div>
 <div class="field" id="lookbox"><div><h2>Look</h2></div><div id="look"></div></div>
-<section class="more"><h2>A finished post</h2><p><span id="ex-what"></span> <a id="ex-deck">See its text file</a></p><div class="strip" tabindex="0" aria-label="Slides of the finished post"><img id="example" height="330" alt=""></div></section>
+<section class="more"><h2>A finished post</h2><p><span id="ex-what"></span> <a id="ex-deck">See its text file</a></p><div class="strip" tabindex="0" aria-label="Slides of the finished post"><img id="example" height="330" alt="" loading="lazy"></div></section>
 <section class="more" id="install"><h2>Install</h2><p>For <b id="t-name"></b>. You also need Python 3.8 or newer and Google Chrome. Run this once in the terminal, then start a new chat. <span id="t-note"></span> The code is <a href="https://github.com/harsh6768/instagram-carousel-kit">on GitHub</a>, free to use.</p><code class="get" id="get"></code><button id="getb" data-copy="get">Copy</button></section>
 </div>
 </main>
@@ -89,10 +89,13 @@ s={style,pet,colour:O.colour.includes(colour)?colour:start.colour,look:O.look.in
 const keep=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
 const urls={};
 function paint(e,p){let u='';if(p!=='none')if(s.look==='3d')u=`${D.pictures}/${p}-${s.colour}.webp`;
+else if(typeof D.flat==='string')u=`${D.flat}/${p}-${s.colour}.svg`;
 else{const k=p+'-'+s.colour;u=urls[k]??=URL.createObjectURL(new Blob([D.flat[k]],{type:'image/svg+xml'}))}
 e.style.background=u?`url("${u}") center/contain no-repeat`:''}
-for(const k in O){$(k).innerHTML=O[k].map(v=>`<button id="${k}-${v}" data-v="${v}"${k==='colour'?` class="dot" title="${v==='classic'?'Original':cap(v)}"`:''}>${k==='pet'?`<span class="pic"></span>${v==='none'?'No mascot':cap(v)}`:k==='colour'?`<i></i><span class="sr">${v==='classic'?'Original':cap(v)}</span>`:k==='look'?v.toUpperCase():(D.covers.includes(v)?`<img src="covers/${v}.webp" width="648" height="810" alt="">`:'')+title(v)}</button>`).join('');
+for(const k in O){$(k).innerHTML=O[k].map(v=>`<button id="${k}-${v}" data-v="${v}"${k==='colour'?` class="dot" title="${v==='classic'?'Original':cap(v)}"`:''}>${k==='pet'?`<span class="pic"></span>${v==='none'?'No mascot':cap(v)}`:k==='colour'?`<i></i><span class="sr">${v==='classic'?'Original':cap(v)}</span>`:k==='look'?v.toUpperCase():(D.covers.includes(v)?`<img src="covers/small/${v}.webp" width="360" height="450" alt="">`:'')+title(v)}</button>`).join('');
 $(k).addEventListener('click',e=>{const b=e.target.closest('button');if(b){s[k]=b.dataset.v;change()}})}
+// Fetch the big cover when the pointer reaches a style, so it is ready on click.
+$('style').addEventListener('pointerover',e=>{const v=e.target.closest('button')?.dataset.v;if(v)new Image().src=`covers/${s.pet!=='none'&&D.places[v]?v+'-mascot':v}.webp`});
 function draw(){for(const k in O)for(const v of O[k])$(k+'-'+v).setAttribute('aria-pressed',s[k]===v);
 for(const p of O.pet)paint($('pet-'+p).firstElementChild,p);
 for(const c of O.colour)$('colour-'+c).firstElementChild.style.background=dots[c]||own[s.pet]||'#a9b4e8';
