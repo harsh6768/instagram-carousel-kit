@@ -66,14 +66,14 @@ summary{cursor:pointer}details code{margin-top:10px;font-size:14px!important}
 <div class="field"><div><h2>Mascot</h2><output id="v-pet"></output><button id="random">Shuffle</button></div><div class="pets" id="pet"></div></div>
 <div class="field" id="colourbox"><div><h2>Colour</h2><output id="v-colour"></output></div><div id="colour"></div></div>
 <div class="field" id="lookbox"><div><h2>Look</h2></div><div id="look"></div></div>
-<section class="more"><h2>A finished post</h2><p>Rivet style, frog in 2D. <a href="#rivet-frog-classic-2d">Use this look</a></p><div class="strip" tabindex="0" aria-label="Slides of the finished post"><img id="example" width="2780" height="675" alt="Five slides about 3 websites to get hired by a startup, with a green frog"></div></section>
+<section class="more"><h2>A finished post</h2><p><span id="ex-what"></span> <a id="ex-deck">See its text file</a></p><div class="strip" tabindex="0" aria-label="Slides of the finished post"><img id="example" height="330" alt=""></div></section>
 <section class="more" id="install"><h2>Install</h2><p>For <b id="t-name"></b>. You also need Python 3.8 or newer and Google Chrome. Run this once in the terminal, then start a new chat. <span id="t-note"></span> The code is <a href="https://github.com/harsh6768/instagram-carousel-kit">on GitHub</a>, free to use.</p><code class="get" id="get"></code><button id="getb" data-copy="get">Copy</button></section>
 </div>
 </main>
 <div class="bar"><span id="short"></span><button data-copy="cmd">Copy command</button></div><p id="said" role="status"></p>
 <script src="data.js"></script>
 <script>if(!window.DATA)document.querySelector('main').textContent='Run "python3 carousel.py pick" to open this page.';else{
-const $=i=>document.getElementById(i),cap=s=>s[0].toUpperCase()+s.slice(1);
+const $=i=>document.getElementById(i),cap=s=>s[0].toUpperCase()+s.slice(1),title=v=>({mvp:'MVP',redpen:'Red pen',roadsign:'Road sign',roadtrip:'Road trip'})[v]||cap(v);
 const D=window.DATA,O={look:['3d','2d'],pet:['none',...D.mascots],colour:D.colours,style:D.templates};
 const dots={lilac:'#d6c5ff',white:'#ffffff',pink:'#ffbfd6',blue:'#a9dcff',mint:'#aef0d2',peach:'#ffcfa8',yellow:'#ffe58a',navy:'#5a6bb8'};
 const own={frog:'#7fe36b',penguin:'#4b5da8',gecko:'#ffd95e',chameleon:'#45d8b4',bunny:'#d6c5ff',owl:'#8490ff',cat:'#6fe3cd',dog:'#ffd07f',panda:'#3d4262',fox:'#ff9a52',bear:'#c98a5c',koala:'#b7c1d8',lion:'#ffd66b'};
@@ -91,17 +91,20 @@ const urls={};
 function paint(e,p){let u='';if(p!=='none')if(s.look==='3d')u=`${D.pictures}/${p}-${s.colour}.webp`;
 else{const k=p+'-'+s.colour;u=urls[k]??=URL.createObjectURL(new Blob([D.flat[k]],{type:'image/svg+xml'}))}
 e.style.background=u?`url("${u}") center/contain no-repeat`:''}
-for(const k in O){$(k).innerHTML=O[k].map(v=>`<button id="${k}-${v}" data-v="${v}"${k==='colour'?` class="dot" title="${v==='classic'?'Original':cap(v)}"`:''}>${k==='pet'?`<span class="pic"></span>${v==='none'?'No mascot':cap(v)}`:k==='colour'?`<i></i><span class="sr">${v==='classic'?'Original':cap(v)}</span>`:k==='look'?v.toUpperCase():(D.covers.includes(v)?`<img src="covers/${v}.webp" width="648" height="810" alt="">`:'')+(v==='mvp'?'MVP':cap(v))}</button>`).join('');
+for(const k in O){$(k).innerHTML=O[k].map(v=>`<button id="${k}-${v}" data-v="${v}"${k==='colour'?` class="dot" title="${v==='classic'?'Original':cap(v)}"`:''}>${k==='pet'?`<span class="pic"></span>${v==='none'?'No mascot':cap(v)}`:k==='colour'?`<i></i><span class="sr">${v==='classic'?'Original':cap(v)}</span>`:k==='look'?v.toUpperCase():(D.covers.includes(v)?`<img src="covers/${v}.webp" width="648" height="810" alt="">`:'')+title(v)}</button>`).join('');
 $(k).addEventListener('click',e=>{const b=e.target.closest('button');if(b){s[k]=b.dataset.v;change()}})}
 function draw(){for(const k in O)for(const v of O[k])$(k+'-'+v).setAttribute('aria-pressed',s[k]===v);
 for(const p of O.pet)paint($('pet-'+p).firstElementChild,p);
 for(const c of O.colour)$('colour-'+c).firstElementChild.style.background=dots[c]||own[s.pet]||'#a9b4e8';
-const no=s.pet==='none';$('lookbox').hidden=$('colourbox').hidden=no;const n=no?'no mascot':(s.colour==='classic'?'':s.colour+' ')+s.pet;const at=!no&&D.places[s.style],style=s.style==='mvp'?'MVP':cap(s.style),what=style+' style, '+(no?n:`${n} in ${s.look.toUpperCase()}`);
+const no=s.pet==='none';$('lookbox').hidden=$('colourbox').hidden=no;const n=no?'no mascot':(s.colour==='classic'?'':s.colour+' ')+s.pet;const at=!no&&D.places[s.style],style=title(s.style),what=style+' style, '+(no?n:`${n} in ${s.look.toUpperCase()}`);
 $('v-style').textContent=style;$('v-pet').textContent=no?'None':cap(s.pet);$('v-colour').textContent=s.colour==='classic'?'Original':cap(s.colour);$('short').textContent=no?style+', '+n:style+', '+n+' '+s.look.toUpperCase();$('slide').setAttribute('aria-label','Sample cover: '+what);
 const c=at?s.style+'-mascot':s.style;$('cover').hidden=!D.covers.includes(c);if(D.covers.includes(c))$('cover').src=`covers/${c}.webp`;
-$('slide').classList.toggle('sticker',s.style==='loud'||s.style==='night');paint($('big'),s.pet);
+$('slide').classList.toggle('sticker',['loud','night','cutout'].includes(s.style));paint($('big'),s.pet);
 const [x,y,w]=at||[10,18,80];Object.assign($('big').style,{left:x+'%',top:y+'%',width:w+'%'});
 document.body.style.setProperty('--g',no?'#d9d9d3':s.colour==='white'?'#bcd3f5':light(dots[s.colour]||own[s.pet]||'#a9b4e8'));
+const post=D.examples[s.style]?s.style:'rivet',made=D.examples[post],pic=`${D.posts}/${made}.webp`;
+if($('example').getAttribute('src')!==pic){$('example').src=pic;$('example').alt=`Every slide of a post in the ${title(post)} style`;$('example').parentElement.scrollLeft=0}
+$('ex-what').textContent=title(post)+' style'+(post==='rivet'?', with the frog in 2D.':', with no mascot.');$('ex-deck').href=`https://github.com/harsh6768/instagram-carousel-kit/blob/master/examples/${made}/deck.json`;
 const [name,folder,call,note]=tools[tool];$('tool').value=tool;$('t-name').textContent=name;$('t-note').innerHTML=note;$('get').textContent=`git clone https://github.com/harsh6768/instagram-carousel-kit ${folder}/instagram-carousel`;
 $('cmd').textContent=call(`${s.style} ${$('topic').value.trim()||'your topic'}, ${no?n:`with the ${n} in ${s.look}`}`);
 $('cli').textContent=`python3 carousel.py new my-post --template ${s.style} --mascot ${s.pet}`+(no?'':` --mascot-color ${s.colour} --mascot-look ${s.look}`);
@@ -122,6 +125,5 @@ $('topic').addEventListener('input',()=>{draw();keep('topic',$('topic').value)})
 addEventListener('hashchange',()=>{if(read())draw()});
 if(!read()&&keep('look')&&location.hash===''){history.replaceState(null,'',keep('look'));if(!read())history.replaceState(null,'',location.pathname+location.search)}
 if(keep('topic'))$('topic').value=keep('topic');
-$('example').src=D.example;
 draw();
 }</script></body></html>
