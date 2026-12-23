@@ -74,25 +74,30 @@ def find_chrome():
 
 
 def shoot(chrome, markup, png, w=W, h=H):
+    """Draw a page as a PNG. Chrome sometimes hangs, or saves the picture before every part is drawn,
+    so draw it until two pictures in a row are the same."""
+    last = None
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         page = Path(tmp) / "slide.html"
         page.write_text(markup, encoding="utf-8")
         cmd = [chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars",
                "--force-device-scale-factor=1", "--allow-file-access-from-files",
                f"--user-data-dir={tmp}/profile", f"--window-size={w},{h}",
-               "--virtual-time-budget=3000", f"--screenshot={png}", page.as_uri()]
+               "--run-all-compositor-stages-before-draw", "--virtual-time-budget=3000", f"--screenshot={png}", page.as_uri()]
         if hasattr(os, "geteuid") and os.geteuid() == 0:
             cmd.insert(1, "--no-sandbox")  # Chrome refuses to run as root otherwise
-        for _ in range(4):  # Chrome sometimes hangs on a slide, so stop it and try again
+        for _ in range(8):
+            Path(png).unlink(missing_ok=True)
             try:
                 subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=20)
             except subprocess.TimeoutExpired:
                 shutil.rmtree(f"{tmp}/profile", ignore_errors=True)
                 continue
-            if Path(png).exists():
-                break
-    if not Path(png).exists():
-        raise RuntimeError(f"Chrome did not write {png}")
+            drawn = Path(png).read_bytes() if Path(png).exists() else None
+            if drawn and drawn == last:
+                return
+            last = drawn or last
+    raise RuntimeError(f"Chrome could not draw {png} the same way twice. Run the command again.")
 
 
 # Used when a template does not place the mascot itself.
@@ -260,9 +265,10 @@ def cmd_pick(args):
         "example": example,
         "templates": template_names(),
         "covers": [f.stem for f in (page / "covers").glob("*.webp")],
+        "places": json.loads((page / "covers" / "places.json").read_text(encoding="utf-8")),  # mascot left, top and width in %
         "mascots": mascots.NAMES,
         "colours": colours,
-        "flat": {f"{n}-{c}": mascots.svg(n, c) for n in mascots.NAMES for c in colours},
+        "flat": {f"{n}-{c}": mascots.svg(n, c, ground=False) for n in mascots.NAMES for c in colours},
     }
     (page / "data.js").write_text("window.DATA = " + json.dumps(data), encoding="utf-8")
     url = (page / "index.html").as_uri()

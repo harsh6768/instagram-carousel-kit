@@ -83,7 +83,7 @@ There are 13 robot animals. Each comes in its own colours (`classic`) or in lila
 
 ![The 13 mascots in 3D, in every colour](docs/mascots-3d.png)
 
-To choose by looking, run `python3 carousel.py pick`. It opens a page on your computer where you click a style, a mascot, a colour and 2D or 3D, then copy the command. The same page is [online](https://harsh6768.github.io/instagram-carousel-kit/).
+To choose by looking, run `python3 carousel.py pick`. It opens a page on your computer where you click a style, a mascot, a colour and 2D or 3D, then copy the command. It shows a sample cover as you choose. The same page is [online](https://harsh6768.github.io/instagram-carousel-kit/).
 
 ![The picker page](docs/picker.png)
 
