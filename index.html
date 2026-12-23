@@ -10,8 +10,13 @@ body{margin:0;background:var(--g,#c9f2bd);color:#17182b;font:600 16px/1.5 Nunito
 main{max-width:1160px;margin:auto;padding:32px 16px 48px;display:grid;gap:24px}
 h1,h2{font-family:"Baloo 2",Nunito,sans-serif;margin:0;line-height:1.1}h1{font-size:clamp(32px,5vw,48px);font-weight:800}h2{font-size:20px}header p{margin-top:6px;font-size:18px}
 .pick{display:grid;gap:24px}.left{display:contents}.choices{order:2}.left .cmd{order:3}
-.stage{text-align:center;display:grid;justify-items:center}.stage h2{font-size:32px}
-.pic{display:block;aspect-ratio:1;background-repeat:no-repeat}.stage .pic{width:min(100%,340px)}
+.stage{display:grid;justify-items:center;gap:10px;text-align:center}#name{font-weight:800}
+#slide{position:relative;width:min(100%,300px);aspect-ratio:4/5;border-radius:16px;overflow:hidden;container-type:inline-size;background:#fff;box-shadow:0 10px 30px #17182b2e}#cover{width:100%;height:100%;display:block}#big{position:absolute}
+#slide.sticker #big{filter:drop-shadow(.46cqw 0 0 #fff) drop-shadow(-.46cqw 0 0 #fff) drop-shadow(0 .46cqw 0 #fff) drop-shadow(0 -.46cqw 0 #fff)}
+.split{display:flex;justify-content:space-between;align-items:center;gap:12px}.cmd .row{margin-top:0}.cmd .quiet{background:#ffffff1f;color:#fff}
+.bar{position:fixed;inset:auto 0 0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#17182b;color:#fff;font-weight:800}.bar button{background:#fff;color:#17182b;flex:none}
+#said{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:3;background:#17182b;color:#fff;border-radius:14px;padding:12px 18px;font-weight:800;width:max-content;max-width:calc(100vw - 32px);box-shadow:0 6px 24px #0004}#said:empty{display:none}
+.pic{display:block;aspect-ratio:1;background-repeat:no-repeat}
 .panel{background:#fff;border-radius:28px;padding:20px;display:grid;gap:20px;align-content:start}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .pets{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin-top:8px}
@@ -24,27 +29,29 @@ button[aria-pressed=true]{border-color:#17182b;background:#fff}button:focus-visi
 input{width:100%;margin-top:8px;font:600 16px Nunito,sans-serif;color:inherit;background:#f1f2f7;border:3px solid transparent;border-radius:16px;min-height:48px;padding:8px 14px}input:focus{outline:0;border-color:#17182b;background:#fff}p{margin:0}a{color:#1f3fd6}.panel{min-width:0}#example{width:100%;height:auto;aspect-ratio:2780/675;border-radius:12px;display:block}@media(max-width:600px){#example{aspect-ratio:auto;width:300%;max-width:none}.wide{overflow-x:auto}}
 details{border-top:1px solid #ffffff2e;padding-top:12px}summary{cursor:pointer;min-height:28px}details code{display:block;margin:8px 0 12px}
 .cmd button{background:#fff;color:#17182b;justify-self:start}
-@media(min-width:820px){.pick{grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:start}.left{display:grid;gap:16px;position:sticky;top:20px}.stage .pic{width:min(100%,340px,42vh)}}
+@media(min-width:820px){.pick{grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:start}.left{display:grid;gap:16px;position:sticky;top:20px}#slide{width:min(100%,340px,38vh)}.bar{display:none}#said{bottom:24px}}
+@media(max-width:819px){main{padding-bottom:96px}}
 @media(prefers-reduced-motion:reduce){body{transition:none}}
 </style></head><body>
 <main>
-<header><h1>Make an Instagram carousel</h1><p>Type a topic, choose a style and a mascot, then copy the command into Claude Code.</p></header>
+<header><h1>Make an Instagram carousel</h1><p>Type a topic, choose a style and a mascot, then paste the command into Claude Code. First time? <a href="#install">Install the kit</a> first.</p></header>
 <div class="pick">
 <div class="left">
-<section class="stage"><h2 id="name">Frog</h2><div id="big" class="pic" role="img" aria-label="Frog mascot"></div></section>
-<section class="cmd"><h2>Your command</h2><code id="cmd"></code><button data-copy="cmd">Copy</button>
+<section class="stage"><div id="slide" role="img"><img id="cover" alt="" width="648" height="810"><span id="big" class="pic"></span></div><p id="name"></p></section>
+<section class="cmd"><h2>Your command</h2><code id="cmd"></code><div class="row"><button data-copy="cmd">Copy command</button><button id="share" class="quiet">Copy link to this look</button></div>
 <details><summary>Use the terminal instead</summary><code id="cli"></code><button data-copy="cli">Copy</button></details></section>
 </div>
 <section class="panel choices">
-<div><h2><label for="topic">Topic</label></h2><input id="topic" value="3 websites to get hired by a startup" maxlength="120"></div>
+<div><h2><label for="topic">Topic</label></h2><input id="topic" value="3 websites to get hired by a startup" maxlength="120" placeholder="For example: 5 free tools for founders"></div>
 <div><h2>Slide style</h2><div class="styles" id="style"></div></div>
-<div><h2>Mascot</h2><div class="pets" id="pet"></div></div>
+<div><div class="split"><h2>Mascot</h2><button id="random">Surprise me</button></div><div class="pets" id="pet"></div></div>
 <div id="colourbox"><h2>Colour</h2><div class="row" id="colour"></div></div>
 <div id="lookbox"><h2>Look</h2><div class="row" id="look"></div></div>
 </section></div>
 <section class="panel wide"><h2>What you get</h2><p>This is a post with the Rivet style, the green 2D frog and the topic "3 websites to get hired by a startup". You get the slides, a caption and a zip.</p><img id="example" alt="Five slides about 3 websites to get hired by a startup, with a green frog"></section>
-<section class="panel wide"><h2>Install it once</h2><p>The <a href="https://github.com/harsh6768/instagram-carousel-kit">Instagram carousel kit</a> is free. You need Claude Code, Python 3.8+ and Google Chrome.</p>
+<section class="panel wide" id="install"><h2>Install it once</h2><p>The <a href="https://github.com/harsh6768/instagram-carousel-kit">Instagram carousel kit</a> is free. You need Claude Code, Python 3.8+ and Google Chrome.</p>
 <div class="cmd"><code id="get">git clone https://github.com/harsh6768/instagram-carousel-kit ~/.claude/skills/instagram-carousel</code><button data-copy="get">Copy</button></div></section></main>
+<div class="bar"><span id="short"></span><button data-copy="cmd">Copy command</button></div><p id="said" role="status"></p>
 <script src="data.js"></script>
 <script>if(!window.DATA)document.querySelector('main').textContent='Run "python3 carousel.py pick" to open this page.';else{
 const $=i=>document.getElementById(i),cap=s=>s[0].toUpperCase()+s.slice(1);
@@ -52,23 +59,42 @@ const D=window.DATA,O={look:['3d','2d'],pet:['none',...D.mascots],colour:D.colou
 const dots={lilac:'#d6c5ff',white:'#ffffff',pink:'#ffbfd6',blue:'#a9dcff',mint:'#aef0d2',peach:'#ffcfa8',yellow:'#ffe58a',navy:'#5a6bb8'};
 const own={frog:'#7fe36b',penguin:'#4b5da8',gecko:'#ffd95e',chameleon:'#45d8b4',bunny:'#d6c5ff',owl:'#8490ff',cat:'#6fe3cd',dog:'#ffd07f',panda:'#3d4262',fox:'#ff9a52',bear:'#c98a5c',koala:'#b7c1d8',lion:'#ffd66b'};
 const light=h=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*.42+255*.58).toString(16).padStart(2,'0')).join('');
-let s={look:'2d',pet:'frog',colour:'classic',style:'rivet'};
+const start={look:'2d',pet:'frog',colour:'classic',style:'rivet'};
+let s={...start};
+const read=()=>{const [style,pet,colour,look]=decodeURIComponent(location.hash.slice(1)).split('-');if(!O.style.includes(style)||!O.pet.includes(pet))return false;
+s={style,pet,colour:O.colour.includes(colour)?colour:start.colour,look:O.look.includes(look)?look:start.look};return true};
+const keep=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
 const urls={};
-function paint(e,p){let u;if(p==='none')u=e.id!=='big'?'':D.covers.includes(s.style)?`covers/${s.style}.webp`:'';
-else if(s.look==='3d')u=`${D.pictures}/${p}-${s.colour}.webp`;
+function paint(e,p){let u='';if(p!=='none')if(s.look==='3d')u=`${D.pictures}/${p}-${s.colour}.webp`;
 else{const k=p+'-'+s.colour;u=urls[k]??=URL.createObjectURL(new Blob([D.flat[k]],{type:'image/svg+xml'}))}
 e.style.background=u?`url("${u}") center/contain no-repeat`:''}
 for(const k in O){$(k).innerHTML=O[k].map(v=>`<button id="${k}-${v}" data-v="${v}"${k==='colour'?' class="dot"':''}>${k==='pet'?`<span class="pic"></span>${v==='none'?'No mascot':cap(v)}`:k==='colour'?`<i></i>${v==='classic'?'Original':cap(v)}`:k==='look'?v.toUpperCase():(D.covers.includes(v)?`<img src="covers/${v}.webp" width="648" height="810" alt="">`:'')+(v==='mvp'?'MVP':cap(v))}</button>`).join('');
-$(k).addEventListener('click',e=>{const b=e.target.closest('button');if(b){s[k]=b.dataset.v;draw()}})}
+$(k).addEventListener('click',e=>{const b=e.target.closest('button');if(b){s[k]=b.dataset.v;change()}})}
 function draw(){for(const k in O)for(const v of O[k])$(k+'-'+v).setAttribute('aria-pressed',s[k]===v);
 for(const p of O.pet)paint($('pet-'+p).firstElementChild,p);
 for(const c of O.colour)$('colour-'+c).firstElementChild.style.background=dots[c]||own[s.pet]||'#a9b4e8';
-const no=s.pet==='none';$('lookbox').hidden=$('colourbox').hidden=no;const n=no?'no mascot':(s.colour==='classic'?'':s.colour+' ')+s.pet;$('name').textContent=cap(n);paint($('big'),s.pet);$('big').setAttribute('aria-label',no?'A cover in the '+s.style+' style with no mascot':cap(n)+' mascot in '+s.look.toUpperCase());
+const no=s.pet==='none';$('lookbox').hidden=$('colourbox').hidden=no;const n=no?'no mascot':(s.colour==='classic'?'':s.colour+' ')+s.pet;const at=!no&&D.places[s.style],style=s.style==='mvp'?'MVP':cap(s.style),what=style+' style, '+(no?n:`${n} in ${s.look.toUpperCase()}`);
+$('name').textContent='Sample cover: '+what;$('short').textContent=no?style+', '+n:style+', '+n+' '+s.look.toUpperCase();$('slide').setAttribute('aria-label','Sample cover: '+what);
+const c=at?s.style+'-mascot':s.style;$('cover').hidden=!D.covers.includes(c);if(D.covers.includes(c))$('cover').src=`covers/${c}.webp`;
+$('slide').classList.toggle('sticker',s.style==='loud'||s.style==='night');paint($('big'),s.pet);
+const [x,y,w]=at||[10,18,80];Object.assign($('big').style,{left:x+'%',top:y+'%',width:w+'%'});
 document.body.style.setProperty('--g',no?'#dfe4f2':s.colour==='white'?'#bcd3f5':light(dots[s.colour]||own[s.pet]||'#a9b4e8'));
 $('cmd').textContent=`/instagram-carousel ${s.style} ${$('topic').value.trim()||'your topic'}, ${no?n:`with the ${n} in ${s.look}`}`;
 $('cli').textContent=`python3 carousel.py new my-post --template ${s.style} --mascot ${s.pet}`+(no?'':` --mascot-color ${s.colour} --mascot-look ${s.look}`);
-for(const b of document.querySelectorAll('[data-copy]'))b.textContent='Copy'}
-for(const b of document.querySelectorAll('[data-copy]'))b.addEventListener('click',()=>navigator.clipboard.writeText($(b.dataset.copy).textContent).then(()=>b.textContent='Copied',()=>b.textContent='Select the text to copy it'));
-$('topic').addEventListener('input',draw);$('example').src=D.example;
+}
+const link=()=>'#'+(s.pet==='none'?[s.style,'none']:[s.style,s.pet,s.colour,s.look]).join('-');
+const change=()=>{draw();history.replaceState(null,'',link());keep('look',link())};
+let timer;const say=t=>{$('said').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('said').textContent='',2600)};
+const copy=(t,ok)=>navigator.clipboard.writeText(t).then(()=>say(ok),()=>say('Your browser blocked copying. Select the text and copy it.'));
+const done={cmd:'Copied. Paste it into Claude Code.',cli:'Copied. Paste it into the terminal, in the kit folder.',get:'Copied. Paste it into the terminal.'};
+for(const b of document.querySelectorAll('[data-copy]'))b.addEventListener('click',()=>copy($(b.dataset.copy).textContent,done[b.dataset.copy]));
+$('share').addEventListener('click',()=>copy(location.href.split('#')[0]+link(),'Link copied.'));
+const any=a=>a[Math.floor(Math.random()*a.length)];
+$('random').addEventListener('click',()=>{const was=link();do s={style:any(O.style),pet:any(D.mascots),colour:any(O.colour),look:any(O.look)};while(link()===was);change()});
+$('topic').addEventListener('input',()=>{draw();keep('topic',$('topic').value)});
+addEventListener('hashchange',()=>{if(read())draw()});
+if(!read()&&keep('look')&&location.hash===''){history.replaceState(null,'',keep('look'));if(!read())history.replaceState(null,'',location.pathname+location.search)}
+if(keep('topic'))$('topic').value=keep('topic');
+$('example').src=D.example;
 draw();
 }</script></body></html>
