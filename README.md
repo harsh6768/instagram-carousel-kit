@@ -6,6 +6,8 @@ You need Python 3.8+ and Google Chrome. There is nothing else to install.
 
 **[Try the picker in your browser](https://harsh6768.github.io/instagram-carousel-kit/)**: choose a style, a mascot and a colour, type your topic, and copy the command.
 
+[![The picker page: a sample cover with a green frog, the command to copy, and the slide styles to choose from](docs/picker.webp)](https://harsh6768.github.io/instagram-carousel-kit/)
+
 ## Example post
 
 ![Five slides about websites to get hired by a startup](docs/startup-jobs.webp)
@@ -84,8 +86,6 @@ There are 13 robot animals. Each comes in its own colours (`classic`) or in lila
 ![The 13 mascots in 3D, in every colour](docs/mascots-3d.png)
 
 To choose by looking, run `python3 carousel.py pick`. It opens a page on your computer where you click a style, a mascot, a colour and 2D or 3D, then copy the command. It shows a sample cover as you choose. The same page is [online](https://harsh6768.github.io/instagram-carousel-kit/).
-
-![The picker page](docs/picker.png)
 
 You can also set it in `deck.json`, or with `--mascot`, `--mascot-color` and `--mascot-look`:
 
