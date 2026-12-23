@@ -276,6 +276,11 @@ def cmd_pick(args):
         "colours": colours,
         "flat": {f"{n}-{c}": mascots.svg(n, c, ground=False) for n in mascots.NAMES for c in colours},
     }
+    if args.site:  # separate files, so a visitor downloads only the mascots on screen
+        (page / "mascots2d").mkdir(exist_ok=True)
+        for name, svg in data["flat"].items():
+            (page / "mascots2d" / f"{name}.svg").write_text(svg, encoding="utf-8")
+        data["flat"] = "mascots2d"
     (page / "data.js").write_text("window.DATA = " + json.dumps(data), encoding="utf-8")
     url = (page / "index.html").as_uri()
     if args.site:
