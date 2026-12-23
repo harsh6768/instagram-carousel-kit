@@ -26,6 +26,21 @@ The first line is a comment that says what the template looks like and what it i
 
 **Item names:** `$i $unit $name $color $color2 $sticker $what $how $best $label_how $label_best $art $length $parity`
 
+**Optional fields in `deck.json`:** `rivet` shows all except `catch`. `shot` works in every template.
+
+| Field on an item | What it does | If you leave it out |
+|---|---|---|
+| `shot` | A screenshot in the post folder, used instead of `art`. Use a wide one, about 2:1; the bottom is cropped | `art` is used |
+| `points` | Up to 3 ticks of 30 characters | `how` and `best` are the ticks |
+| `catch` | Up to 72 characters for the red card in `mvp`. `mvp` shows no drawing, so set `art` to an empty string | `best` is shown |
+| `link` | Web address, up to 28 characters | `sticker` is shown |
+| `source` | Small note under the frame, up to 36 characters | nothing |
+| `scene` | A full `<svg viewBox="0 0 580 520">` drawing beside the text | the deck's mascot, or no drawing |
+
+`cover` and `end` can also have a `scene`, with viewBox `0 0 960 640` and `0 0 560 430`. Templates get these as `$points $ticks $catch $link $source $scene`. `$ticks` is `points`, or just `how`.
+
+**Mascot:** a deck can set `mascot`, `mascot_color` and `mascot_look`. A template that uses `$scene` shows it there. In any other template it is added on top of the slide as `<div class="mascot on-cover">`, or `on-item` and `on-end`. Place it with those classes in your `css`. With no rules it stands at the bottom right of the cover only. Use `body:has(.on-item)` to keep text clear of it.
+
 **In every part:** `$accent $brand $logo $tag $count $total $fonts`
 
 - `$length` is `short` or `long`, so a long name can use a smaller font.

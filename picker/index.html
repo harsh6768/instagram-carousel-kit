@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Mascot picker</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--g,#c9f2bd);color:#17182b;font:600 16px/1.5 Nunito,system-ui,sans-serif;transition:background .25s;overflow-x:clip}
+main{max-width:1100px;margin:auto;padding:24px 16px 40px;display:grid;gap:20px}
+h1,h2{font-family:"Baloo 2",Nunito,sans-serif;margin:0;line-height:1.1}h1{font-size:clamp(32px,6vw,48px);font-weight:800}h2{font-size:20px}
+.stage{display:grid;place-items:center;align-content:start;text-align:center}
+.pic{display:block;aspect-ratio:1;background-repeat:no-repeat}.stage .pic{width:min(100%,430px)}
+.panel{background:#fff;border-radius:28px;padding:20px;display:grid;gap:20px;align-content:start}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pets{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin-top:8px}
+button{font:800 16px Nunito,sans-serif;color:inherit;background:#f1f2f7;border:3px solid transparent;border-radius:16px;min-height:44px;padding:6px 14px;cursor:pointer}
+button[aria-pressed=true]{border-color:#17182b;background:#fff}button:focus-visible{outline:3px solid #2f5bff;outline-offset:2px}
+.pets button{padding:4px 2px;font-size:13px}.pets .pic{width:100%}
+.dot{display:flex;align-items:center;gap:8px}.dot i{width:22px;height:22px;border-radius:50%;border:2px solid #17182b33}
+.cmd{background:#17182b;color:#fff;border-radius:18px;padding:16px;display:grid;gap:12px}code{font:600 15px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.cmd button{background:#fff;color:#17182b;justify-self:start}
+@media(min-width:820px){main{grid-template-columns:5fr 6fr}.stage{position:sticky;top:24px;align-self:start}}
+@media(prefers-reduced-motion:reduce){body{transition:none}}
+</style></head><body>
+<main><section class="stage"><h1 id="name">Frog</h1><div id="big" class="pic" role="img" aria-label="Frog mascot"></div></section>
+<section class="panel">
+<div id="lookbox"><h2>Look</h2><div class="row" id="look"></div></div>
+<div><h2>Mascot</h2><div class="pets" id="pet"></div></div>
+<div id="colourbox"><h2>Colour</h2><div class="row" id="colour"></div></div>
+<div><h2>Slide style</h2><div class="row" id="style"></div></div>
+<div class="cmd"><h2>In Claude Code</h2><code id="cmd"></code><button data-copy="cmd">Copy</button></div>
+<div class="cmd"><h2>In the terminal</h2><code id="cli"></code><button data-copy="cli">Copy</button></div>
+</section></main>
+<script src="data.js"></script>
+<script>if(!window.DATA)document.querySelector('main').textContent='Run "python3 carousel.py pick" to open this page.';else{
+const $=i=>document.getElementById(i),cap=s=>s[0].toUpperCase()+s.slice(1);
+const D=window.DATA,O={look:['3d','2d'],pet:['none',...D.mascots],colour:D.colours,style:D.templates};
+const dots={lilac:'#d6c5ff',white:'#ffffff',pink:'#ffbfd6',blue:'#a9dcff',mint:'#aef0d2',peach:'#ffcfa8',yellow:'#ffe58a',navy:'#5a6bb8'};
+const own={frog:'#7fe36b',penguin:'#4b5da8',gecko:'#ffd95e',chameleon:'#45d8b4',bunny:'#d6c5ff',owl:'#8490ff',cat:'#6fe3cd',dog:'#ffd07f',panda:'#3d4262',fox:'#ff9a52',bear:'#c98a5c',koala:'#b7c1d8',lion:'#ffd66b'};
+const light=h=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*.42+255*.58).toString(16).padStart(2,'0')).join('');
+let s={look:'3d',pet:'frog',colour:'classic',style:'rivet'};
+const urls={};
+function paint(e,p){let u;if(p==='none')u=D.covers.includes(s.style)?`covers/${s.style}.webp`:'';
+else if(s.look==='3d')u=`../mascots3d/${p}-${s.colour}.webp`;
+else{const k=p+'-'+s.colour;u=urls[k]??=URL.createObjectURL(new Blob([D.flat[k]],{type:'image/svg+xml'}))}
+e.style.background=u?`url("${u}") center/contain no-repeat`:''}
+for(const k in O){$(k).innerHTML=O[k].map(v=>`<button id="${k}-${v}" data-v="${v}"${k==='colour'?' class="dot"':''}>${k==='pet'?`<span class="pic"></span>${v==='none'?'No mascot':cap(v)}`:k==='colour'?`<i></i>${v==='classic'?'Original':cap(v)}`:k==='look'?v.toUpperCase():cap(v)}</button>`).join('');
+$(k).addEventListener('click',e=>{const b=e.target.closest('button');if(b){s[k]=b.dataset.v;draw()}})}
+function draw(){for(const k in O)for(const v of O[k])$(k+'-'+v).setAttribute('aria-pressed',s[k]===v);
+for(const p of O.pet)paint($('pet-'+p).firstElementChild,p);
+for(const c of O.colour)$('colour-'+c).firstElementChild.style.background=dots[c]||own[s.pet]||'#a9b4e8';
+const no=s.pet==='none';$('lookbox').hidden=$('colourbox').hidden=no;const n=no?'no mascot':(s.colour==='classic'?'':s.colour+' ')+s.pet;$('name').textContent=cap(n);paint($('big'),s.pet);$('big').setAttribute('aria-label',no?'A cover in the '+s.style+' style with no mascot':cap(n)+' mascot in '+s.look.toUpperCase());
+document.body.style.setProperty('--g',no?'#dfe4f2':s.colour==='white'?'#bcd3f5':light(dots[s.colour]||own[s.pet]||'#a9b4e8'));
+$('cmd').textContent=`/instagram-carousel ${s.style} your topic here, ${no?n:`with the ${n} in ${s.look}`}`;
+$('cli').textContent=`python3 carousel.py make my-post --template ${s.style} --mascot ${s.pet}`+(no?'':` --mascot-color ${s.colour} --mascot-look ${s.look}`);
+for(const b of document.querySelectorAll('[data-copy]'))b.textContent='Copy'}
+for(const b of document.querySelectorAll('[data-copy]'))b.addEventListener('click',()=>navigator.clipboard.writeText($(b.dataset.copy).textContent).then(()=>b.textContent='Copied',()=>b.textContent='Select the text to copy it'));
+draw();
+}</script></body></html>

@@ -36,7 +36,7 @@ Paste this together with `example/deck.json`, so the AI can copy the format.
 ```
 Make an Instagram carousel for [PAGE NAME] about: [TOPIC].
 Audience: [AUDIENCE].
-Template: [panel, notebook or night].
+Template: [panel, notebook, night, rivet, mvp, loud, chat or retro].
 Return one JSON file in exactly the same format as the example deck.json I attached, with "template" set to that name. Return only the JSON.
 
 CONTENT

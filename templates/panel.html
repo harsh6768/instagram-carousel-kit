@@ -35,6 +35,9 @@ h1 em{font-style:normal;color:$accent}
 .cards{display:grid;grid-template-columns:1.75fr 1fr;gap:20px;position:absolute;left:64px;right:64px;bottom:112px}
 .chips{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px}
 .chips span{color:#fff;font-weight:800;font-size:34px;padding:16px 26px;border-radius:18px}
+/* the mascot, if the deck has one */
+.on-cover{right:60px;bottom:104px;width:225px}body:has(.on-cover) .tiles+p{max-width:700px}
+.cards{anchor-name:--box}.on-item{display:block;right:70px;bottom:322px;bottom:calc(anchor(--box top) + 2px);width:180px}body:has(.on-item) .wrap>p.dim{max-width:700px}
 <!-- == page == -->
 <!DOCTYPE html><html><head><meta charset="utf-8"><style>$css</style></head><body class="$kind"><div class="wrap">
 <div class="top"><div class="brand">$logo$brand</div><div class="pill">$pill</div></div>

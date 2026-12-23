@@ -1,0 +1,40 @@
+<!-- A friendly message thread. Best for questions, advice and beginner topics. -->
+<!-- == css == -->
+@font-face{font-family:'Plus Jakarta Sans';src:url('$fonts/PlusJakartaSans-Bold.ttf');font-weight:700}
+@font-face{font-family:'Plus Jakarta Sans';src:url('$fonts/PlusJakartaSans-ExtraBold.ttf');font-weight:800}
+@font-face{font-family:'Space Grotesk';src:url('$fonts/SpaceGrotesk-Bold.ttf');font-weight:700}
+@font-face{font-family:'JetBrains Mono';src:url('$fonts/JetBrainsMono-Bold.ttf');font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;background:#EDF1F8;color:#111827;font-family:'Plus Jakarta Sans';font-weight:700;position:relative;overflow:hidden}
+.top{position:absolute;left:0;right:0;top:0;height:132px;background:#fff;border-bottom:3px solid #DDE3EE;display:flex;align-items:center;gap:20px;padding:0 56px;font-size:36px;font-weight:800}
+.top img,.top u{width:76px;height:76px;border-radius:50%;background:$accent;flex:none}.top img+u{display:none}
+.top small{display:block;font-size:25px;color:#16A34A;font-weight:700;margin-top:2px}.top em{margin-left:auto;font-style:normal;font-size:28px;color:#6B7488}
+.main{position:absolute;left:56px;right:56px;top:132px;bottom:96px;display:flex;flex-direction:column;justify-content:center;gap:24px}
+.foot{position:absolute;left:56px;right:56px;bottom:36px;display:flex;justify-content:space-between;align-items:center;font-size:28px;color:#6B7488}.foot b{color:$accent}
+.bar{display:flex;gap:9px}.bar i{width:13px;height:13px;border-radius:50%;background:#C9D1E0}.bar i.on{background:$accent}
+.b{max-width:880px;border-radius:38px;padding:26px 36px;font-size:40px;line-height:1.28;align-self:flex-start;background:#fff}
+.me:empty,.nm:empty+small{display:none}.me{align-self:flex-end;background:$accent;color:#fff;border-bottom-right-radius:10px}.them{border-bottom-left-radius:10px}
+h1{font-weight:800;letter-spacing:-2px;line-height:1.08}h1 em{font-style:normal;color:$accent}
+.pic{padding:14px;width:880px}.pic svg{display:block;width:852px;height:421px;border-radius:26px}
+.lab{display:block;font-size:25px;font-weight:800;margin-bottom:4px}
+.dots{display:flex;gap:14px;padding:32px 36px}.dots i{width:20px;height:20px;border-radius:50%;background:#A9B4C9}
+.short{font-size:66px}.long{font-size:56px}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}.chips:empty{display:none}.chips span{font-size:32px;font-weight:800;color:#fff;padding:11px 22px;border-radius:30px}
+.item .main{gap:20px}.end .b{width:880px}
+/* the mascot, if the deck has one */
+body:has(.on-cover) .main{bottom:330px}.on-cover{right:80px;bottom:112px;width:315px}
+.on-item{display:block;right:76px;bottom:98px;width:160px}
+<!-- == page == -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>$css</style></head><body class="$kind"><div class="top">$logo<u></u><div><span class="nm">$brand</span><small>online</small></div><em>$pill</em></div>$body<div class="foot"><div class="bar">$bar</div><span>$next</span></div></body></html>
+<!-- == cover == -->
+<div class="main"><div class="b me">$kicker</div><div class="b them" style="max-width:968px;padding:46px 48px"><h1 style="font-size:106px">$title</h1></div><div class="b them" style="font-size:46px">$sub</div><div class="b them dots"><i></i><i></i><i></i></div></div>
+<!-- == tile == -->
+
+<!-- == item == -->
+<div class="main"><div class="b them"><h1 class="$length">$i. $name</h1><p style="margin-top:10px;color:#475067">$what</p></div><div class="b them pic">$art</div><div class="b me"><span class="lab" style="opacity:.8">$label_how</span>$how</div><div class="b them"><span class="lab" style="color:$color">$label_best</span>$best</div></div>
+<!-- == end == -->
+<div class="main"><div class="b them"><h1 style="font-size:78px">$title</h1></div>$rows<div class="b me">$note</div></div>
+<!-- == row == -->
+<div class="b them"><b style="font-size:44px;font-weight:800">$label</b> <span style="font-size:33px;color:#6B7488;margin-left:10px">$note</span><div class="chips">$chips</div></div>
+<!-- == chip == -->
+<span style="background:$color">$name</span>

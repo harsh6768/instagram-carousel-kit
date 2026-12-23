@@ -5,15 +5,21 @@
     python3 carousel.py new my-post --template notebook start a post
     python3 carousel.py make my-post                    make the slides
     python3 carousel.py make my-post --template night   try another design
+    python3 carousel.py mascots                         list the mascots and colours
+    python3 carousel.py pick                            choose a style, mascot and colour on a page
+    python3 carousel.py make my-post --mascot frog --mascot-color pink --mascot-look 3d
+    python3 carousel.py make my-post --mascot none      the same post with no character
 
 Slides, preview.png, caption.txt and carousel.zip go to my-post/out/.
 Needs Python 3.8+ and Google Chrome. No packages to install.
 If Chrome is not found, set CHROME=/path/to/chrome.
 """
-import argparse, html, json, os, re, shutil, subprocess, sys, tempfile, zipfile
+import argparse, html, json, os, re, shutil, subprocess, sys, tempfile, webbrowser, zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from string import Template
+
+import mascots
 
 HERE = Path(__file__).resolve().parent
 W, H = 1080, 1350
@@ -21,6 +27,10 @@ DEFAULT = "panel"
 
 # Character limits that keep text inside its box. Every template must fit them.
 LIMITS = {"name": 18, "sticker": 16, "what": 80, "how": 72, "best": 32}
+
+# Optional item fields. Only some templates show them. See TEMPLATES.md.
+EXTRA_LIMITS = {"link": 28, "source": 36, "catch": 72}
+POINT_LIMIT = 30
 
 # The parts a template file must have. See TEMPLATES.md.
 PARTS = ["css", "page", "cover", "tile", "item", "end", "row", "chip"]
@@ -63,7 +73,7 @@ def find_chrome():
 
 
 def shoot(chrome, markup, png, w=W, h=H):
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         page = Path(tmp) / "slide.html"
         page.write_text(markup, encoding="utf-8")
         cmd = [chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars",
@@ -72,13 +82,40 @@ def shoot(chrome, markup, png, w=W, h=H):
                "--virtual-time-budget=3000", f"--screenshot={png}", page.as_uri()]
         if hasattr(os, "geteuid") and os.geteuid() == 0:
             cmd.insert(1, "--no-sandbox")  # Chrome refuses to run as root otherwise
-        subprocess.run(cmd, capture_output=True, timeout=120)
+        for _ in range(4):  # Chrome sometimes hangs on a slide, so stop it and try again
+            try:
+                subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=20)
+            except subprocess.TimeoutExpired:
+                shutil.rmtree(f"{tmp}/profile", ignore_errors=True)
+                continue
+            if Path(png).exists():
+                break
     if not Path(png).exists():
         raise RuntimeError(f"Chrome did not write {png}")
 
 
-def check(deck):
+# Used when a template does not place the mascot itself.
+MASCOT_CSS = (":where(.mascot){position:absolute;right:56px;bottom:110px;width:300px}"
+              ":where(.on-item,.on-end){display:none}.mascot svg{display:block;width:100%;height:auto;overflow:visible}")
+
+
+def chosen(deck):
+    """The mascot this deck asks for, or None. A mascot is optional."""
+    return None if deck.get("mascot") in (None, "", "none") else deck["mascot"]
+
+
+def check(deck, folder):
     problems = []
+    if chosen(deck) and chosen(deck) not in mascots.NAMES:
+        problems.append(f'no mascot "{deck["mascot"]}". Choose from: {", ".join(["none", *mascots.NAMES])}')
+    if deck.get("mascot_color", mascots.CLASSIC) not in [mascots.CLASSIC, *mascots.COLOURS]:
+        problems.append(f'no mascot colour "{deck["mascot_color"]}". Choose from: {", ".join([mascots.CLASSIC, *mascots.COLOURS])}')
+    if deck.get("mascot_look", "2d") not in mascots.LOOKS:
+        problems.append(f'no mascot look "{deck["mascot_look"]}". Choose from: {", ".join(mascots.LOOKS)}')
+    if not problems and chosen(deck) and deck.get("mascot_look") == "3d":
+        art = mascots.picture(deck["mascot"], deck.get("mascot_color", mascots.CLASSIC))
+        if not art.is_file():
+            problems.append(f"the 3D picture mascots3d/{art.name} is missing")
     if not 3 <= len(deck["items"]) <= 8:
         problems.append("use 3 to 8 items (the cover and the end slide are added for you)")
     names = [i["name"] for i in deck["items"]]
@@ -88,7 +125,17 @@ def check(deck):
         for field, limit in LIMITS.items():
             if len(item[field]) > limit:
                 problems.append(f'{item["name"]}: "{field}" is {len(item[field])} characters, limit {limit}')
-        if "<svg" in item["art"]:
+        for field, limit in EXTRA_LIMITS.items():
+            if len(item.get(field, "")) > limit:
+                problems.append(f'{item["name"]}: "{field}" is {len(item[field])} characters, limit {limit}')
+        points = item.get("points", [])
+        if len(points) > 3 or any(len(p) > POINT_LIMIT for p in points):
+            problems.append(f'{item["name"]}: "points" takes up to 3 lines of {POINT_LIMIT} characters')
+        if item.get("shot") and not (folder / item["shot"]).is_file():
+            problems.append(f'{item["name"]}: screenshot {item["shot"]} is not in the post folder')
+        if "shot" not in item and "art" not in item:
+            problems.append(f'{item["name"]}: needs "art" or "shot"')
+        if "<svg" in item.get("art", ""):
             problems.append(f'{item["name"]}: "art" must be the shapes only, without the <svg> tag')
     for row in deck["end"]["rows"]:
         for n in row["items"]:
@@ -103,6 +150,14 @@ def build(deck, folder, template):
     total = len(items) + 2
     logo = brand.get("logo")
     labels = deck.get("labels", ["HOW TO DO IT", "BEST FOR"])
+    who, colour = chosen(deck), deck.get("mascot_color", mascots.CLASSIC)
+    look = deck.get("mascot_look", "2d")
+    has_scene = "scene" in template["item"].template  # these templates have a place for a drawing already
+
+    def scene(part, box):
+        """The drawing from the deck, or the mascot, or nothing."""
+        return part.get("scene") or (mascots.svg(who, colour, box=box, look=look) if who and has_scene else "")
+
     common = {
         "accent": brand["accent"],
         "brand": esc(brand["name"]),
@@ -113,6 +168,13 @@ def build(deck, folder, template):
         "total": total,
     }
 
+    def art(item):
+        """The drawing, or the screenshot if the item has one."""
+        if not item.get("shot"):
+            return item["art"]
+        src = (folder / item["shot"]).resolve().as_uri()
+        return f'<image href="{src}" width="952" height="470" preserveAspectRatio="xMidYMin slice"/>'
+
     def fill(part, **values):
         try:
             return template[part].substitute(common, **values)
@@ -122,7 +184,11 @@ def build(deck, folder, template):
     def slide(number, kind, body, pill):
         bar = "".join(f'<i class="{"on" if j <= number else ""}"></i>' for j in range(1, total + 1))
         last = "Follow <b>%s</b>" % common["brand"] if number == total else "Swipe <b>&rarr;</b>"
-        return fill("page", css=fill("css"), body=body, kind=kind, pill=pill, bar=bar, next=last, number=number)
+        css = fill("css")
+        if who and not has_scene:
+            css += MASCOT_CSS  # after the template's own, so its @import lines stay first
+            body += f'<div class="mascot on-{kind}">{mascots.svg(who, colour, ground=False, look=look)}</div>'
+        return fill("page", css=css, body=body, kind=kind, pill=pill, bar=bar, next=last, number=number)
 
     facts = [{
         "i": i,
@@ -136,12 +202,19 @@ def build(deck, folder, template):
         "best": esc(it["best"]),
         "label_how": esc(labels[0]),
         "label_best": esc(labels[1]),
-        "art": f'<svg viewBox="0 0 952 470">{it["art"]}</svg>',
+        "art": f'<svg viewBox="0 0 952 470">{art(it)}</svg>',
+        "points": "".join(f"<li>{esc(p)}</li>" for p in it.get("points") or [it["how"], it["best"]]),
+        "ticks": "".join(f"<li>{esc(p)}</li>" for p in it.get("points") or [it["how"]]),
+        "catch": esc(it.get("catch", it["best"])),
+        "link": esc(it.get("link", it["sticker"])),
+        "source": esc(it.get("source", "")),
+        "scene": scene(it, "-40 0 720 645"),
         "length": "short" if len(it["name"]) < 15 else "long",
         "parity": "odd" if i % 2 else "even",
     } for i, it in enumerate(items, 1)]
 
     cover = {k: esc(deck["cover"][k]) for k in ("kicker", "title", "sub")}
+    cover["scene"] = scene(deck["cover"], "-160 0 960 640")
     cols = {3: 3, 4: 2, 5: 3, 6: 3}.get(len(items), 4)
     tiles = "".join(fill("tile", **f) for f in facts)
     slides = [("cover", slide(1, "cover", fill("cover", tiles=tiles, cols=cols, **cover), common["tag"]))]
@@ -154,6 +227,7 @@ def build(deck, folder, template):
         fill("row", label=esc(r["label"]), note=esc(r["note"]), chips="".join(fill("chip", **facts[n - 1]) for n in r["items"]))
         for r in deck["end"]["rows"])
     end = {k: esc(deck["end"][k]) for k in ("title", "sub", "note")}
+    end["scene"] = scene(deck["end"], "-100 0 840 645")
     slides.append(("end", slide(total, "end", fill("end", rows=rows, **end), common["tag"])))
     return slides
 
@@ -161,6 +235,29 @@ def build(deck, folder, template):
 def cmd_templates(args):
     for name in template_names():
         print(f"{name:12}{load_template(name)['about']}")
+
+
+def cmd_mascots(args):
+    print("Mascots: " + ", ".join(["none", *mascots.NAMES]))
+    print("Colours: " + ", ".join([mascots.CLASSIC, *mascots.COLOURS]))
+    print("Looks:   " + ", ".join(mascots.LOOKS))
+
+
+def cmd_pick(args):
+    """Open a page to choose a style and a mascot by looking at them. It gives the command to copy."""
+    colours, page = [mascots.CLASSIC, *mascots.COLOURS], HERE / "picker"
+    data = {
+        "templates": template_names(),
+        "covers": [f.stem for f in (page / "covers").glob("*.webp")],
+        "mascots": mascots.NAMES,
+        "colours": colours,
+        "flat": {f"{n}-{c}": mascots.svg(n, c) for n in mascots.NAMES for c in colours},
+    }
+    (page / "data.js").write_text("window.DATA = " + json.dumps(data), encoding="utf-8")
+    url = (page / "index.html").as_uri()
+    if not args.no_open:
+        webbrowser.open(url)
+    print(f"Choose on this page, then copy the command it shows:\n{url}")
 
 
 def cmd_new(args):
@@ -171,6 +268,9 @@ def cmd_new(args):
     folder.mkdir(parents=True, exist_ok=True)
     deck = json.loads((HERE / "starter" / "deck.json").read_text(encoding="utf-8"))
     deck["template"] = args.template
+    if args.mascot and args.mascot != "none":
+        deck["mascot"], deck["mascot_color"] = args.mascot, args.mascot_color or mascots.CLASSIC
+        deck["mascot_look"] = args.mascot_look or "2d"
     (folder / "deck.json").write_text(json.dumps(deck, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Edit {folder / 'deck.json'}, then run: python3 {sys.argv[0]} make {folder}")
 
@@ -181,7 +281,15 @@ def cmd_make(args):
     if not path.is_file():
         sys.exit(f"No deck.json in {folder}")
     deck = json.loads(path.read_text(encoding="utf-8"))
-    problems = check(deck)
+    if args.mascot:
+        deck["mascot"] = args.mascot
+        for part in [deck["cover"], deck["end"], *deck["items"]]:
+            part.pop("scene", None)  # the mascot you ask for replaces the deck's own drawings, and none clears them
+    if args.mascot_color:
+        deck["mascot_color"] = args.mascot_color
+    if args.mascot_look:
+        deck["mascot_look"] = args.mascot_look
+    problems = check(deck, folder)
     if problems:
         sys.exit("Fix these in the deck first:\n- " + "\n- ".join(problems))
 
@@ -211,6 +319,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("templates", help="list the designs").set_defaults(run=cmd_templates)
+    commands.add_parser("mascots", help="list the mascots and their colours").set_defaults(run=cmd_mascots)
+    pick = commands.add_parser("pick", help="choose a style, mascot and colour on a page in your browser")
+    pick.add_argument("--no-open", action="store_true", help="only print the address of the page")
+    pick.set_defaults(run=cmd_pick)
     new = commands.add_parser("new", help="start a post from the starter deck")
     new.add_argument("folder")
     new.add_argument("--template", default=DEFAULT)
@@ -219,6 +331,10 @@ def main():
     make.add_argument("folder")
     make.add_argument("--template", help="a template name, or a path to your own .html file")
     make.set_defaults(run=cmd_make)
+    for command in (new, make):
+        command.add_argument("--mascot", choices=["none", *mascots.NAMES], help="a robot animal, with any template, or none")
+        command.add_argument("--mascot-color", choices=[mascots.CLASSIC, *mascots.COLOURS])
+        command.add_argument("--mascot-look", choices=mascots.LOOKS, help="flat drawing or soft 3D toy")
     args = parser.parse_args()
     args.run(args)
 

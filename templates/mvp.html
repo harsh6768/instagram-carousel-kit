@@ -1,0 +1,40 @@
+<!-- Cream page with chunky cards: what you get, and the catch. Best for free tools, stacks and honest comparisons. -->
+<!-- == css == -->
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&family=Lilita+One&display=block');
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;background:#F3E9D2 radial-gradient(rgba(51,40,42,.07) 1.5px,transparent 2px) 0 0/14px 14px;color:#33282A;font-family:'DM Sans','Plus Jakarta Sans',sans-serif;font-weight:700;position:relative;overflow:hidden}
+.top{position:absolute;left:64px;right:64px;top:56px;height:76px;display:flex;align-items:center;gap:20px;font-size:29px;letter-spacing:2px;text-transform:uppercase}
+.top img{width:76px;height:76px;border:4px solid #33282A;border-radius:18px}
+.pill{margin-left:auto;background:#33282A;color:#FBF5E6;font-size:26px;padding:13px 26px;border-radius:40px}.pill:empty{display:none}
+.foot{position:absolute;left:64px;right:64px;bottom:44px;display:flex;justify-content:space-between;align-items:center;font-size:29px}.foot b{color:$accent}
+.bar{display:flex;gap:10px}.bar i{width:16px;height:16px;border:3px solid #33282A;border-radius:50%}.bar i.on{background:$accent}
+.in{position:absolute;left:64px;right:64px;top:132px}
+h1{font-family:'Lilita One';font-weight:400;line-height:1.02;letter-spacing:.5px}h1 em{font-style:normal;color:$accent}
+.box{border:5px solid #33282A;border-radius:26px;box-shadow:10px 10px 0 #33282A;background:#FBF5E6;overflow:hidden}
+.tag{font-family:'Lilita One';font-weight:400;color:#FBF5E6;letter-spacing:1px;text-transform:uppercase;-webkit-text-stroke:6px #33282A;paint-order:stroke fill;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px}.tiles .tag{padding:20px 28px;font-size:39px;box-shadow:7px 7px 0 #33282A}
+.tiles:has(>:nth-child(7)) .tag{padding:12px 24px;font-size:34px}
+.short{font-size:116px}.long{font-size:92px}
+.hd{font-family:'Lilita One';font-weight:400;color:#fff;font-size:40px;letter-spacing:1px;padding:14px 32px;border-bottom:5px solid #33282A;text-transform:uppercase}
+ul{list-style:none;padding:24px 32px;font-size:43px;line-height:1.38}li{padding-left:60px;position:relative}
+li:before{content:"";position:absolute;left:6px;top:15px;width:13px;height:25px;border:solid #33282A;border-width:0 5px 5px 0;transform:rotate(42deg)}
+.rows{margin-top:44px;padding:28px 42px;counter-reset:r}
+.row{counter-increment:r;font-size:42px;line-height:1.5}.row:before{content:counter(r);color:$accent;font-weight:800;margin-right:22px}.row small{font-size:42px}.row small:not(:empty):before{content:"\00b7";margin:0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 18px}.chips:empty{display:none}.chips span{font-size:29px;line-height:1.2;color:#fff;border:4px solid #33282A;border-radius:14px;padding:8px 18px}
+/* the mascot, if the deck has one */
+.tiles{anchor-name:--box}.on-cover{right:80px;bottom:110px;bottom:calc(anchor(--box top) - 4px);width:215px}body:has(.on-cover) h1+p{max-width:640px}
+.on-item{display:block;right:70px;bottom:auto;top:130px;width:160px}
+<!-- == page == -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>$css</style></head><body class="$kind"><div class="top">$logo<span>$brand</span><span class="pill">$pill</span></div>$body<div class="foot"><div class="bar">$bar</div><span>$next</span></div></body></html>
+<!-- == cover == -->
+<div class="in"><h1 style="font-size:146px;margin-top:56px">$title</h1><p style="font-size:46px;line-height:1.25;margin-top:38px">$sub</p><div class="tiles">$tiles</div></div>
+<!-- == tile == -->
+<div class="box tag" style="background:$color">$sticker</div>
+<!-- == item == -->
+<div class="in"><div class="box tag" style="display:inline-block;margin-top:40px;padding:14px 28px;font-size:44px;border-radius:18px;box-shadow:6px 6px 0 #33282A;background:$color">$sticker</div><h1 class="$length" style="margin-top:26px">$name</h1><p style="font-size:47px;font-weight:800;line-height:1.2;margin-top:28px">$what</p><div class="box" style="margin-top:36px"><div class="hd" style="background:#4E9A5B">$label_how</div><ul>$ticks</ul></div><div class="box" style="margin-top:32px"><div class="hd" style="background:#E0532F">$label_best</div><p style="padding:28px 32px;font-size:42px;line-height:1.3">$catch</p></div></div>
+<!-- == end == -->
+<div class="in"><h1 style="font-size:112px;margin-top:56px">$title</h1><div class="box rows">$rows</div><p style="font-size:42px;font-weight:800;line-height:1.3;margin-top:46px">$sub</p><p style="font-size:38px;line-height:1.35;margin-top:20px">$note</p></div>
+<!-- == row == -->
+<div class="row"><span>$label</span><small>$note</small><div class="chips">$chips</div></div>
+<!-- == chip == -->
+<span style="background:$color">$name</span>

@@ -1,0 +1,62 @@
+<!-- White page, serif title, handwritten points and a big framed screenshot. Has room for a large mascot. Best for "3 websites to..." lists. -->
+<!-- == css == -->
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&display=swap');
+@font-face{font-family:'Patrick Hand';src:url('$fonts/PatrickHand-Regular.ttf')}
+@font-face{font-family:'JetBrains Mono';src:url('$fonts/JetBrainsMono-Bold.ttf');font-weight:700}
+@font-face{font-family:'Plus Jakarta Sans';src:url('$fonts/PlusJakartaSans-Bold.ttf');font-weight:700}
+@font-face{font-family:'Plus Jakarta Sans';src:url('$fonts/PlusJakartaSans-ExtraBold.ttf');font-weight:800}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;background:#fdfdfb;color:#17182b;font-family:'Patrick Hand';position:relative;overflow:hidden}
+.ln{stroke:#17182b;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}.tx{font-family:'Patrick Hand';text-anchor:middle}
+.next{position:absolute;right:72px;top:36px;font-size:38px;color:$accent}.next b{font-weight:400}.end .next{display:none}
+.brand{position:absolute;left:72px;bottom:26px;display:flex;align-items:center;gap:14px;font-size:32px;color:#6a6d84}.brand img{width:44px;height:44px;border-radius:10px}
+h1,h2{font-family:Newsreader,Georgia,serif;font-weight:600}h1 em,h2 em{font-style:normal;color:$accent}
+h1{font-size:112px;line-height:1.05;letter-spacing:-2.5px}
+h2{position:absolute;left:72px;top:96px;font-size:92px;line-height:1;letter-spacing:-2px;white-space:nowrap}h2.long{font-size:82px;top:102px}
+.kick{position:absolute;left:78px;top:42px;font-size:36px;color:#6a6d84}
+.head{position:absolute;left:72px;top:112px;width:960px}
+.ul{display:block;margin-top:18px}.sub{font-size:43px;line-height:1.2;margin-top:18px}
+.scene:empty{display:none}.scene:not(:empty)+.names{display:none}
+.cs{position:absolute;left:60px;bottom:52px}.cs svg{width:920px;height:613px;display:block}
+.is{position:absolute;right:30px;top:204px}.is svg{width:540px;height:484px;display:block}
+.words{position:absolute;left:72px;top:212px;width:440px;height:480px;display:flex;flex-direction:column;justify-content:center;gap:30px}
+.what{font-size:48px;line-height:1.15}
+ul{list-style:none;font-size:40px;line-height:1.2}li{margin-bottom:14px}li{padding-left:44px;position:relative;margin-bottom:9px}li:before{content:"\2713";position:absolute;left:0;color:$accent;font-weight:700}
+.link{position:absolute;left:72px;top:1230px;font:700 31px 'JetBrains Mono';color:$accent}
+.frame{position:absolute;left:72px;top:740px;width:936px;height:466px;border:5px solid $accent;border-radius:24px;overflow:hidden;background:#fff}.frame svg{width:926px;height:457px;display:block}
+.source{position:absolute;right:72px;top:1236px;font-size:30px;color:#6a6d84}
+.end h1{position:absolute;left:72px;top:76px;font-size:98px}.end .sub{display:none}
+.rows{position:absolute;left:72px;top:320px;width:936px;counter-reset:r}
+.row{counter-increment:r;position:relative;border-bottom:4px solid #e3e7f5;padding:22px 0 22px 104px;font-size:40px;line-height:1.2}.row:last-child{border-bottom:0}
+.row:before{content:counter(r);position:absolute;left:8px;top:50%;transform:translateY(-50%);font:600 76px/1 Newsreader,Georgia,serif;color:$accent}
+.row strong{display:block;font:600 50px/1.15 Newsreader,Georgia,serif}
+.chips{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:8px}.chips:empty{display:none}.chips span{font-size:28px;line-height:1;background:color-mix(in srgb,$accent 11%,#fff);color:$accent;padding:8px 14px;border-radius:10px}
+.es{position:absolute;left:60px;bottom:36px}.es svg{width:430px;height:330px;display:block}.end .rows{top:312px}.row:has(.chips:empty){padding-top:32px;padding-bottom:32px}body:not(:has(.chips span)) .es svg{width:510px;height:392px}body:not(:has(.chips span)) .note{left:576px;width:470px}
+.note{position:absolute;left:506px;bottom:130px;width:530px;font-size:50px;line-height:1.25}.note em{font-style:normal;color:$accent}
+.names{position:absolute;left:72px;right:72px;top:690px;bottom:100px;display:grid;align-content:center}
+.nm{display:flex;align-items:center;gap:34px;padding:26px 0 26px 8px;border-bottom:4px solid #e3e7f5;font:600 68px/1.1 Newsreader,Georgia,serif}.nm:last-child{border-bottom:0}.nm b{flex:none;width:66px;font-size:84px;line-height:1;color:$accent}
+.names:has(.nm:nth-child(5)){grid-template-columns:1fr 1fr;gap:0 40px}.names:has(.nm:nth-child(5)) .nm{font-size:42px;gap:18px;padding:22px 0 22px 4px}.names:has(.nm:nth-child(5)) b{width:46px;font-size:56px}
+.nm:nth-child(5)~.nm:nth-last-child(2):nth-child(odd){border-bottom:0}
+/* no mascot and no drawing: the words use the whole width */
+.words:has(+.scene:empty){width:936px;gap:34px}.words:has(+.scene:empty) .what{font-size:62px}.words:has(+.scene:empty) ul{font-size:50px}.words:has(+.scene:empty) li{padding-left:56px;margin-bottom:14px}
+.end:has(.scene:empty) .note.note{left:80px;width:920px;font-size:58px}
+<!-- == page == -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>$css</style></head><body class="$kind">$body<div class="next">$next</div></body></html>
+<!-- == cover == -->
+<div class="kick">$kicker</div>
+<div class="head"><h1>$title</h1><svg class="ul" width="640" height="18"><path d="M4 10 Q260 1 636 8" stroke="$accent" stroke-width="7" fill="none" stroke-linecap="round"/></svg><p class="sub">$sub</p></div>
+<div class="cs scene">$scene</div><div class="names">$tiles</div>
+<!-- == tile == -->
+<div class="nm"><b>$i</b><span>$name</span></div>
+<!-- == item == -->
+<h2 class="$length">$i. <em>$name</em></h2>
+<div class="words"><p class="what">$what</p><ul>$points</ul></div>
+<div class="is scene">$scene</div>
+<div class="frame">$art</div><div class="source">$source</div><div class="link">$link</div><div class="brand">$logo$brand</div>
+<!-- == end == -->
+<h1>$title</h1><p class="sub">$sub</p><div class="rows">$rows</div>
+<div class="es scene">$scene</div><p class="note">$note</p>
+<!-- == row == -->
+<div class="row"><strong>$label</strong>$note<div class="chips">$chips</div></div>
+<!-- == chip == -->
+<span>$name</span>

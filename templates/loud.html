@@ -1,0 +1,42 @@
+<!-- One bold colour per slide with huge type. Best for short, punchy lists and strong opinions. -->
+<!-- == css == -->
+@font-face{font-family:'Plus Jakarta Sans';src:url('$fonts/PlusJakartaSans-Bold.ttf');font-weight:700}
+@font-face{font-family:'Plus Jakarta Sans';src:url('$fonts/PlusJakartaSans-ExtraBold.ttf');font-weight:800}
+@font-face{font-family:'Space Grotesk';src:url('$fonts/SpaceGrotesk-Bold.ttf');font-weight:700}
+@font-face{font-family:'JetBrains Mono';src:url('$fonts/JetBrainsMono-Bold.ttf');font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;background:#fff;color:#0f1115;font-family:'Plus Jakarta Sans';font-weight:700;position:relative;overflow:hidden}
+.bg{position:absolute;inset:0}.in{position:absolute;inset:0;padding:64px 72px}
+.top{position:absolute;left:72px;right:72px;top:56px;display:flex;justify-content:space-between;align-items:center;font-size:30px;font-weight:800;color:#fff}
+.top span{display:flex;align-items:center;gap:14px}.top img{width:52px;height:52px;border-radius:14px}
+.foot{position:absolute;left:72px;right:72px;bottom:50px;display:flex;justify-content:space-between;align-items:center;font-size:30px;color:#fff}
+.bar{display:flex;gap:10px}.bar i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.35)}.bar i.on{background:#fff}
+h1{font-family:'Space Grotesk';font-weight:700;line-height:1;letter-spacing:-4px;color:#fff}h1 em{font-style:normal;color:#FFE14A}
+.kick{font-size:34px;font-weight:800;letter-spacing:1px;color:#fff;margin-top:150px}
+.count{position:absolute;right:20px;bottom:40px;font:700 620px/.8 'Space Grotesk';letter-spacing:-40px;color:rgba(255,255,255,.16)}
+.num{position:absolute;right:40px;top:120px;font:700 330px/.8 'Space Grotesk';letter-spacing:-20px;color:rgba(255,255,255,.24)}
+.short{font-size:112px}.long{font-size:80px}
+.art{background:#fff;border-radius:36px;height:462px;margin-top:44px;overflow:hidden;position:relative}.art svg{width:936px;height:462px;display:block}
+.what{color:#fff;font-size:44px;line-height:1.25;margin-top:38px}
+.two{position:absolute;left:72px;right:72px;bottom:122px;display:grid;grid-template-columns:1.7fr 1fr;gap:36px;color:#fff}
+.two div{border-top:6px solid #fff;padding-top:18px}.two b{font-size:25px;font-weight:800;letter-spacing:1px;color:#FFE14A}.two p{font-size:36px;line-height:1.22;margin-top:8px}
+.row{border-top:6px solid #fff;padding:26px 0 30px;color:#fff}.row strong{font:700 56px/1 'Space Grotesk'}.row small{font-size:34px;margin-left:20px}
+.chips{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}.chips:empty{display:none}.chips span{background:#fff;color:#0f1115;font-size:33px;font-weight:800;padding:13px 24px;border-radius:40px}
+/* the mascot, if the deck has one */
+.mascot{filter:drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff)}
+.on-cover{right:70px;bottom:124px;width:385px}body:has(.on-cover) .count{display:none}
+.two{anchor-name:--box}.on-item{display:block;right:70px;bottom:290px;bottom:calc(anchor(--box top) + 16px);width:190px}body:has(.on-item) .what{max-width:700px}
+<!-- == page == -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>$css</style></head><body class="$kind"><div class="bg" style="background:$accent"></div>$body<div class="top"><span>$logo$brand</span><span>$pill</span></div><div class="foot"><div class="bar">$bar</div><span>$next</span></div></body></html>
+<!-- == cover == -->
+<div class="count">$count</div><div class="in"><div class="kick">$kicker</div><h1 style="font-size:124px;margin-top:30px">$title</h1><p style="color:#fff;font-size:48px;line-height:1.3;margin-top:54px">$sub</p></div>
+<!-- == tile == -->
+
+<!-- == item == -->
+<div class="bg" style="background:$color"></div><div class="num">$i</div><div class="in" style="padding-top:190px"><h1 class="$length">$name</h1><div class="art">$art</div><p class="what">$what</p></div><div class="two"><div><b>$label_how</b><p>$how</p></div><div><b>$label_best</b><p>$best</p></div></div>
+<!-- == end == -->
+<div class="in" style="padding-top:170px"><h1 style="font-size:116px">$title</h1><p style="color:#fff;font-size:40px;margin:30px 0 44px">$sub</p>$rows<p style="color:#FFE14A;font-size:42px;line-height:1.3;border-top:6px solid #fff;padding-top:30px">$note</p></div>
+<!-- == row == -->
+<div class="row"><strong>$label</strong><small>$note</small><div class="chips">$chips</div></div>
+<!-- == chip == -->
+<span>$name</span>
