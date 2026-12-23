@@ -1,4 +1,4 @@
-# Carousel kit
+# Instagram carousel
 
 Write one `deck.json`, pick a template, and get Instagram slides (1080x1350 PNG) with a preview sheet, a caption file and a zip.
 
