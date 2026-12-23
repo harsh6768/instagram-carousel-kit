@@ -9,10 +9,11 @@ These prompts are a cleaned-up version of how the work was done over several rou
 ## Setup
 
 1. Install Google Chrome and Python 3.8 or newer. There is nothing else to install.
-2. Run `python3 carousel.py example/deck.json`. The slides, `preview.png`, `caption.txt` and `carousel.zip` appear in `example/out/`.
-3. For a new post, make a folder, put your `logo.png` in it, and save the AI's answer there as `deck.json`. Run the script on that file.
+2. Run `python3 carousel.py new my-post --template panel`. Use `python3 carousel.py templates` to see the other designs.
+3. Save the AI's answer as `my-post/deck.json`, with your `logo.png` next to it.
+4. Run `python3 carousel.py make my-post`. The slides, `preview.png`, `caption.txt` and `carousel.zip` appear in `my-post/out/`.
 
-To change the brand, edit `brand` in the JSON (name, logo, accent colour). To change fonts, replace the files in `fonts/` and the names at the top of the CSS in `carousel.py`.
+To change the brand, edit `brand` in the JSON (name, logo, accent colour). To change the design, see [TEMPLATES.md](TEMPLATES.md).
 
 ## Prompt 1: find topics
 
@@ -35,7 +36,8 @@ Paste this together with `example/deck.json`, so the AI can copy the format.
 ```
 Make an Instagram carousel for [PAGE NAME] about: [TOPIC].
 Audience: [AUDIENCE].
-Return one JSON file in exactly the same format as the example deck.json I attached. Return only the JSON.
+Template: [panel, notebook or night].
+Return one JSON file in exactly the same format as the example deck.json I attached, with "template" set to that name. Return only the JSON.
 
 CONTENT
 - 3 to 8 items. The script adds a cover and an end slide.
@@ -88,32 +90,7 @@ List each problem with its slide number and the exact fix. Then give me the corr
 | What went wrong | Rule now |
 |---|---|
 | Text-only slides looked the same and AI-generated | A different drawing on every slide, little text |
-| Thin grey diagrams on white looked weak | A bold colour panel per slide, with the drawing on a tilted white card |
+| Thin grey diagrams on white looked weak | Strong colour or texture around every drawing |
 | The bottom third was empty | Two cards at the bottom: what to do, and who it suits |
 | A tool seemed to appear twice | Check for duplicates, and send one zip instead of loose slides |
 | One site had stopped being free | Check prices and rules on the day of posting |
-
-## Look at a glance
-
-- Size 1080x1350, white background with a light dot grid, 64 px margins
-- Plus Jakarta Sans for everything, JetBrains Mono for code
-- Accent blue #2F6BFF, ink #0F172A, grey text #5B657A, yellow sticker #FFD43B
-- Order: cover with coloured tiles, one slide per item, then a plan on the end slide
-- A progress bar and "Swipe" on every slide, and "Follow [page]" on the last one
-
-## Other look: hand-drawn notebook
-
-The script does not include this one. To get it, ask the AI to restyle the CSS in `carousel.py` with this:
-
-```
-Change the look to a hand-drawn notebook, keeping the same JSON format:
-cream grid paper (#FBF7EC), fonts Kalam, Patrick Hand and Caveat, a yellow highlighter behind key words,
-taped sticky notes, and slightly wobbly outlines made with an SVG feTurbulence and feDisplacementMap filter.
-Alternate the drawing between the top and the bottom of the slide.
-```
-
-It suits checklists, roadmaps and advice. The colour panel look suits tools and lists.
-
-## Fonts
-
-Plus Jakarta Sans and JetBrains Mono are free under the SIL Open Font License, including for commercial use.

@@ -1,0 +1,73 @@
+{
+  "template": "panel",
+  "brand": {
+    "name": "Your Page",
+    "accent": "#2F6BFF"
+  },
+  "tag": "Starter",
+  "unit": "Step",
+  "labels": [
+    "WHAT TO DO",
+    "GOOD TO KNOW"
+  ],
+  "cover": {
+    "kicker": "REPLACE THIS TEXT",
+    "title": "Make a post<br>in <em>3 steps.</em>",
+    "sub": "Change deck.json,<br>then run the make command."
+  },
+  "items": [
+    {
+      "name": "Pick a topic",
+      "color": "#2F6BFF",
+      "color2": "#6C96FF",
+      "sticker": "start here",
+      "what": "One clear promise that your reader would save for later.",
+      "how": "Write the cover line first, in under 8 words.",
+      "best": "Use a number",
+      "art": "<rect x='60' y='150' width='230' height='150' rx='18' fill='#E8EFFF' stroke='#2F6BFF' stroke-width='6'/><text x='175' y='237' text-anchor='middle' font-family='Plus Jakarta Sans' font-weight='800' font-size='34' fill='#0F172A'>topic</text><path d='M312,225 h70 M360,203 l24,22 l-24,22' fill='none' stroke='#0F172A' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/><rect x='405' y='150' width='230' height='150' rx='18' fill='#F3FBF6' stroke='#12A150' stroke-width='6'/><text x='520' y='237' text-anchor='middle' font-family='Plus Jakarta Sans' font-weight='800' font-size='34' fill='#0F172A'>deck.json</text><path d='M657,225 h70 M705,203 l24,22 l-24,22' fill='none' stroke='#0F172A' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/><rect x='750' y='150' width='150' height='150' rx='18' fill='#FFF3E6' stroke='#F97316' stroke-width='6'/><text x='825' y='237' text-anchor='middle' font-family='Plus Jakarta Sans' font-weight='800' font-size='34' fill='#0F172A'>?</text>"
+    },
+    {
+      "name": "One idea each",
+      "color": "#0E9F4F",
+      "color2": "#3CC47A",
+      "sticker": "keep it short",
+      "what": "Every slide says one thing, with a drawing that explains it.",
+      "how": "Cut the text until it fits the character limits.",
+      "best": "3 to 8 items work",
+      "art": "<rect x='70' y='60' width='370' height='330' rx='18' fill='#fff' stroke='#B8C2D6' stroke-width='6'/><path d='M110,120 h290 M110,165 h290 M110,210 h290 M110,255 h290 M110,300 h180' stroke='#B8C2D6' stroke-width='9' stroke-linecap='round'/><path d='M465,225 h70 M513,203 l24,22 l-24,22' fill='none' stroke='#0F172A' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/><rect x='560' y='60' width='320' height='280' rx='18' fill='#F3FBF6' stroke='#12A150' stroke-width='6'/><text x='720' y='215' text-anchor='middle' font-family='Plus Jakarta Sans' font-weight='800' font-size='44' fill='#12A150'>one idea</text>"
+    },
+    {
+      "name": "Check it",
+      "color": "#E8553A",
+      "color2": "#F2845C",
+      "sticker": "last step",
+      "what": "Look at preview.png the way a stranger would.",
+      "how": "Fix small text, repeats and old prices, then run it again.",
+      "best": "Read it on a phone",
+      "art": "<rect x='70' y='50' width='812' height='110' rx='18' fill='#F3FBF6' stroke='#12A150' stroke-width='6'/><text x='110' y='118' text-anchor='start' font-family='Plus Jakarta Sans' font-weight='800' font-size='34' fill='#0F172A'>Text is easy to read</text><rect x='70' y='180' width='812' height='110' rx='18' fill='#F3FBF6' stroke='#12A150' stroke-width='6'/><text x='110' y='248' text-anchor='start' font-family='Plus Jakarta Sans' font-weight='800' font-size='34' fill='#0F172A'>Nothing appears twice</text><rect x='70' y='310' width='500' height='110' rx='18' fill='#FFF3E6' stroke='#F97316' stroke-width='6'/><text x='110' y='378' text-anchor='start' font-family='Plus Jakarta Sans' font-weight='800' font-size='34' fill='#0F172A'>Prices checked today?</text>"
+    }
+  ],
+  "end": {
+    "title": "Now make<br><em>your own.</em>",
+    "sub": "The plan:",
+    "rows": [
+      {
+        "label": "Write",
+        "note": "10 minutes",
+        "items": [
+          1,
+          2
+        ]
+      },
+      {
+        "label": "Review",
+        "note": "5 minutes",
+        "items": [
+          3
+        ]
+      }
+    ],
+    "note": "Then post carousel.zip."
+  },
+  "caption": "First line is the hook.\n\n1. Pick a topic\n2. One idea each\n3. Check it\n\nAsk one question here.\n\nSave this for later.\n\n#yourhashtags"
+}
