@@ -10,7 +10,7 @@ You need Python 3.8+ and Google Chrome. There is nothing else to install.
 
 ![Five slides about websites to get hired by a startup](docs/startup-jobs.webp)
 
-In Claude Code, a prompt like this makes a post like the one above:
+A prompt like this makes a post like the one above. It works in Claude Code, Cursor and GitHub Copilot, and [other AI tools](#use-it-in-your-ai-tool) use almost the same words:
 
 ```
 /instagram-carousel rivet 3 websites to get hired by a startup, with the frog in 2d
@@ -101,15 +101,32 @@ To leave it out, remove `mascot` from the deck, set it to `"none"`, or run `make
 
 To add your own, copy one file in `templates/` and change it. See [TEMPLATES.md](TEMPLATES.md).
 
-## Use it in Claude Code
+## Use it in your AI tool
 
-Install it once:
+Install it once. For Claude Code:
 
 ```
 git clone https://github.com/harsh6768/instagram-carousel-kit ~/.claude/skills/instagram-carousel
 ```
 
-Then type a command:
+For Cursor, GitHub Copilot, Codex, Gemini CLI, Windsurf (now Devin Desktop) and OpenCode, which all read the same folder:
+
+```
+git clone https://github.com/harsh6768/instagram-carousel-kit ~/.agents/skills/instagram-carousel
+```
+
+Then start a new chat in agent mode and ask for a post:
+
+| Tool | What to type |
+|---|---|
+| Claude Code, Cursor, GitHub Copilot, Windsurf | `/instagram-carousel rivet 3 websites to sell your app` |
+| Codex | `$instagram-carousel rivet 3 websites to sell your app` |
+| Gemini CLI, OpenCode | `Use the instagram-carousel skill: rivet 3 websites to sell your app` |
+| Another tool that can run commands | `Read ~/.agents/skills/instagram-carousel/SKILL.md and follow it: rivet 3 websites to sell your app` |
+
+If the tool asks to run Python or Chrome, allow it. That is how the slides are drawn. The folders and commands come from each tool's own guide, checked on 23 December 2026.
+
+More examples:
 
 ```
 /instagram-carousel notebook 7 checks before you launch
@@ -121,11 +138,11 @@ Then type a command:
 /instagram-carousel rivet 3 websites to sell your app, no mascot
 ```
 
-The first word picks the template. You can also name a mascot, a colour, and 2d or 3d. Posts have no mascot unless you ask for one. Leave the template out and Claude chooses one that fits.
+The first word picks the template. You can also name a mascot, a colour, and 2d or 3d. Posts have no mascot unless you ask for one. Leave the template out and the AI chooses one that fits.
 
-## Use it with another AI tool
+## Use it with a chat app
 
-[PROMPTS.md](PROMPTS.md) has prompts for finding topics, writing `deck.json`, and reviewing the slides.
+A chat app that cannot run commands on your computer can write the text, and you make the slides with one command. [PROMPTS.md](PROMPTS.md) has prompts for finding topics, writing `deck.json`, and reviewing the slides.
 
 ## Licence
 

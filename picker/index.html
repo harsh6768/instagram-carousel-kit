@@ -23,6 +23,8 @@ main{display:grid}.left{display:contents}
 button{font:600 16px "Schibsted Grotesk",system-ui,sans-serif;color:inherit;background:none;border:0;border-radius:0;padding:0;cursor:pointer}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 input{width:100%;font:500 26px/1.3 Newsreader,Georgia,serif;color:var(--blue);background:none;border:0;border-bottom:2px solid var(--ink);border-radius:0;padding:4px 0 8px}input:focus{outline:0;border-color:var(--blue)}input::placeholder{color:#8b8d9b}
+.tool{display:flex;align-items:center;gap:20px;padding:12px 0}.right header+.tool+.field{border-top:1px solid var(--line)}
+select{font:600 18px "Schibsted Grotesk",system-ui,sans-serif;color:var(--blue);background:var(--paper);border:0;border-bottom:2px solid var(--ink);border-radius:0;min-height:44px;padding:0 4px;cursor:pointer}select:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .styles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 12px}.styles button{text-align:left;font-size:15px;min-height:44px}
 .styles img{width:100%;height:auto;aspect-ratio:4/5;display:block;margin-bottom:6px;box-shadow:0 0 0 1px var(--line)}.styles [aria-pressed=true] img{box-shadow:0 0 0 2px var(--paper),0 0 0 5px var(--blue)}.styles [aria-pressed=true]{color:var(--blue)}
 .pets{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:12px 8px}.pets button{font-size:14px;font-weight:500;padding-bottom:4px;border-bottom:4px solid transparent}.pets [aria-pressed=true]{border-color:var(--blue);color:var(--blue);font-weight:700}
@@ -54,17 +56,18 @@ summary{cursor:pointer}details code{margin-top:10px;font-size:14px!important}
 <section class="stage" aria-label="Sample cover"><div id="slide" role="img"><img id="cover" alt="" width="648" height="810"><span id="big" class="pic"></span></div></section>
 <section class="cmd" aria-label="Your command"><code id="cmd"></code>
 <div class="acts"><button class="solid" data-copy="cmd">Copy command</button><button id="share">Copy link to this look</button></div>
-<details><summary>Not using Claude Code?</summary><code id="cli"></code><button data-copy="cli">Copy</button></details></section>
+<details><summary>Use the terminal instead</summary><code id="cli"></code><button data-copy="cli">Copy</button></details></section>
 </div></div>
 <div class="right">
-<header><h1>Instagram carousel kit</h1><p>Type your topic and pick a look. Paste the command into Claude Code, and it writes the slides and the caption. <a href="#install">Install it first</a>.</p></header>
+<header><h1>Instagram carousel kit</h1><p>Type your topic and pick a look. Paste the command into your AI tool, and it writes the slides and the caption. <a href="#install">Install it first</a>.</p></header>
+<div class="field tool"><h2><label for="tool">AI tool</label></h2><select id="tool"></select></div>
 <div class="field"><div><h2><label for="topic">Topic</label></h2></div><input id="topic" value="3 websites to get hired by a startup" maxlength="120" placeholder="5 free tools for founders"></div>
 <div class="field"><div><h2>Style</h2><output id="v-style"></output></div><div class="styles" id="style"></div></div>
 <div class="field"><div><h2>Mascot</h2><output id="v-pet"></output><button id="random">Shuffle</button></div><div class="pets" id="pet"></div></div>
 <div class="field" id="colourbox"><div><h2>Colour</h2><output id="v-colour"></output></div><div id="colour"></div></div>
 <div class="field" id="lookbox"><div><h2>Look</h2></div><div id="look"></div></div>
 <section class="more"><h2>A finished post</h2><p>Rivet style, frog in 2D. <a href="#rivet-frog-classic-2d">Use this look</a></p><div class="strip" tabindex="0" aria-label="Slides of the finished post"><img id="example" width="2780" height="675" alt="Five slides about 3 websites to get hired by a startup, with a green frog"></div></section>
-<section class="more" id="install"><h2>Install</h2><p>You need Claude Code, Python 3.8 or newer, and Google Chrome. Run this once in the terminal. The code is <a href="https://github.com/harsh6768/instagram-carousel-kit">on GitHub</a>, free to use.</p><code class="get" id="get">git clone https://github.com/harsh6768/instagram-carousel-kit ~/.claude/skills/instagram-carousel</code><button id="getb" data-copy="get">Copy</button></section>
+<section class="more" id="install"><h2>Install</h2><p>For <b id="t-name"></b>. You also need Python 3.8 or newer and Google Chrome. Run this once in the terminal, then start a new chat. <span id="t-note"></span> The code is <a href="https://github.com/harsh6768/instagram-carousel-kit">on GitHub</a>, free to use.</p><code class="get" id="get"></code><button id="getb" data-copy="get">Copy</button></section>
 </div>
 </main>
 <div class="bar"><span id="short"></span><button data-copy="cmd">Copy command</button></div><p id="said" role="status"></p>
@@ -75,6 +78,10 @@ const D=window.DATA,O={look:['3d','2d'],pet:['none',...D.mascots],colour:D.colou
 const dots={lilac:'#d6c5ff',white:'#ffffff',pink:'#ffbfd6',blue:'#a9dcff',mint:'#aef0d2',peach:'#ffcfa8',yellow:'#ffe58a',navy:'#5a6bb8'};
 const own={frog:'#7fe36b',penguin:'#4b5da8',gecko:'#ffd95e',chameleon:'#45d8b4',bunny:'#d6c5ff',owl:'#8490ff',cat:'#6fe3cd',dog:'#ffd07f',panda:'#3d4262',fox:'#ff9a52',bear:'#c98a5c',koala:'#b7c1d8',lion:'#ffd66b'};
 const light=h=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*.66+255*.34).toString(16).padStart(2,'0')).join('');
+const slash=t=>'/instagram-carousel '+t,ask=t=>'Use the instagram-carousel skill: '+t,all='~/.agents/skills',shared='Cursor, GitHub Copilot, Codex, Gemini CLI, Windsurf and OpenCode all share this folder, so install it only once.',ok='If it asks to run Python or Chrome, allow it.';
+const tools={claude:['Claude Code','~/.claude/skills',slash,ok],cursor:['Cursor',all,slash,ok+' '+shared],copilot:['GitHub Copilot',all,slash,'In VS Code, use agent mode. '+ok+' '+shared],codex:['Codex',all,t=>'$instagram-carousel '+t,ok+' '+shared],gemini:['Gemini CLI',all,ask,ok+' '+shared],windsurf:['Windsurf',all,slash,ok+' '+shared],opencode:['OpenCode',all,ask,ok+' '+shared],
+other:['Another AI tool',all,t=>`Read ${all}/instagram-carousel/SKILL.md and follow it: ${t}`,'It works in any tool that can run commands on your computer. For a chat app, use <a href="https://github.com/harsh6768/instagram-carousel-kit/blob/master/PROMPTS.md">these prompts</a> instead.']};
+let tool='claude';const place=()=>tool==='other'?'your AI tool':tools[tool][0];
 const start={look:'2d',pet:'frog',colour:'classic',style:'rivet'};
 let s={...start};
 const read=()=>{const [style,pet,colour,look]=decodeURIComponent(location.hash.slice(1)).split('-');if(!O.style.includes(style)||!O.pet.includes(pet))return false;
@@ -95,18 +102,22 @@ const c=at?s.style+'-mascot':s.style;$('cover').hidden=!D.covers.includes(c);if(
 $('slide').classList.toggle('sticker',s.style==='loud'||s.style==='night');paint($('big'),s.pet);
 const [x,y,w]=at||[10,18,80];Object.assign($('big').style,{left:x+'%',top:y+'%',width:w+'%'});
 document.body.style.setProperty('--g',no?'#d9d9d3':s.colour==='white'?'#bcd3f5':light(dots[s.colour]||own[s.pet]||'#a9b4e8'));
-$('cmd').textContent=`/instagram-carousel ${s.style} ${$('topic').value.trim()||'your topic'}, ${no?n:`with the ${n} in ${s.look}`}`;
+const [name,folder,call,note]=tools[tool];$('tool').value=tool;$('t-name').textContent=name;$('t-note').innerHTML=note;$('get').textContent=`git clone https://github.com/harsh6768/instagram-carousel-kit ${folder}/instagram-carousel`;
+$('cmd').textContent=call(`${s.style} ${$('topic').value.trim()||'your topic'}, ${no?n:`with the ${n} in ${s.look}`}`);
 $('cli').textContent=`python3 carousel.py new my-post --template ${s.style} --mascot ${s.pet}`+(no?'':` --mascot-color ${s.colour} --mascot-look ${s.look}`);
 }
 const link=()=>'#'+(s.pet==='none'?[s.style,'none']:[s.style,s.pet,s.colour,s.look]).join('-');
 const change=()=>{draw();history.replaceState(null,'',link());keep('look',link())};
 let timer;const say=t=>{$('said').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('said').textContent='',2600)};
 const copy=(t,ok)=>navigator.clipboard.writeText(t).then(()=>say(ok),()=>say('Your browser blocked copying. Select the text and copy it.'));
-const done={cmd:'Copied. Paste it into Claude Code.',cli:'Copied. Paste it into the terminal, in the kit folder.',get:'Copied. Paste it into the terminal.'};
-for(const b of document.querySelectorAll('[data-copy]'))b.addEventListener('click',()=>copy($(b.dataset.copy).textContent,done[b.dataset.copy]));
+const done={cli:'Copied. Paste it into the terminal, in the kit folder.',get:'Copied. Paste it into the terminal.'};
+for(const b of document.querySelectorAll('[data-copy]'))b.addEventListener('click',()=>copy($(b.dataset.copy).textContent,done[b.dataset.copy]||`Copied. Paste it into ${place()}.`));
 $('share').addEventListener('click',()=>copy(location.href.split('#')[0]+link(),'Link copied.'));
 const any=a=>a[Math.floor(Math.random()*a.length)];
 $('random').addEventListener('click',()=>{const was=link();do s={style:any(O.style),pet:any(D.mascots),colour:any(O.colour),look:any(O.look)};while(link()===was);change()});
+$('tool').innerHTML=Object.keys(tools).map(k=>`<option value="${k}">${tools[k][0]}</option>`).join('');
+$('tool').addEventListener('change',()=>{tool=$('tool').value;keep('tool',tool);draw()});
+if(Object.hasOwn(tools,keep('tool')))tool=keep('tool');
 $('topic').addEventListener('input',()=>{draw();keep('topic',$('topic').value)});
 addEventListener('hashchange',()=>{if(read())draw()});
 if(!read()&&keep('look')&&location.hash===''){history.replaceState(null,'',keep('look'));if(!read())history.replaceState(null,'',location.pathname+location.search)}

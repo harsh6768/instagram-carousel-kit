@@ -8,7 +8,11 @@ argument-hint: "[template] <topic>"
 
 Request: $ARGUMENTS
 
-`KIT` below means the folder this file is in.
+If the line above is empty or shows only a name with a dollar sign, take the request from the person's message.
+
+`KIT` below means the folder this file is in. Any AI tool that can run commands and read files can follow these steps.
+
+`make` opens Google Chrome in the background to draw the slides. If your tool blocks that or the internet, ask the person to allow the command, and do not draw the slides another way. If `python3` is not found, use `python` or `py`.
 
 ## Make a carousel
 
