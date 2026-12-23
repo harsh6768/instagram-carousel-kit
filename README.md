@@ -36,7 +36,7 @@ To add your own, copy one file in `templates/` and change it. See [TEMPLATES.md]
 Install it once:
 
 ```
-git clone https://github.com/harsh6768/carousel-kit ~/.claude/skills/instagram-carousel
+git clone https://github.com/harsh6768/instagram-carousel-kit ~/.claude/skills/instagram-carousel
 ```
 
 Then type a command:
