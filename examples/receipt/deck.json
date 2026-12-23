@@ -1,0 +1,102 @@
+{
+  "brand": {
+    "name": "Behind the Tap",
+    "logo": "../../example/logo.png",
+    "accent": "#2F6BFF"
+  },
+  "tag": "Building",
+  "unit": "Item",
+  "labels": [
+    "Get a refund",
+    "Check"
+  ],
+  "cover": {
+    "kicker": "BUILDING IN SECRET",
+    "title": "Your bill<br>is <em>ready</em>",
+    "sub": "TOTAL: 0 users, 0 feedback"
+  },
+  "items": [
+    {
+      "name": "No feedback",
+      "color": "#2F6BFF",
+      "color2": "#6E9BFF",
+      "sticker": "your weekends",
+      "what": "You build for months on a guess nobody has checked.",
+      "how": "Show one screen to one person today.",
+      "best": "who saw it this week?",
+      "art": ""
+    },
+    {
+      "name": "No audience",
+      "color": "#E5484D",
+      "color2": "#F27A7E",
+      "sticker": "launch day",
+      "what": "You press launch and there is nobody to tell.",
+      "how": "Post what you learned, once a week.",
+      "best": "who is waiting for it?",
+      "art": ""
+    },
+    {
+      "name": "No deadline",
+      "color": "#12A150",
+      "color2": "#3FC57A",
+      "sticker": "your focus",
+      "what": "With nobody waiting, it is never finished.",
+      "how": "Tell someone a date. Out loud.",
+      "best": "who knows your date?",
+      "art": ""
+    },
+    {
+      "name": "No early fans",
+      "color": "#7C4DFF",
+      "color2": "#A483FF",
+      "sticker": "word of mouth",
+      "what": "Early people bring others. You have none yet.",
+      "how": "Let 5 people in before it is ready.",
+      "best": "who would share it?",
+      "art": ""
+    },
+    {
+      "name": "No proof",
+      "color": "#D9650B",
+      "color2": "#F28C3B",
+      "sticker": "trust",
+      "what": "Strangers want to see that it helped someone.",
+      "how": "Ask your first user for one honest line.",
+      "best": "what can you show?",
+      "art": ""
+    }
+  ],
+  "end": {
+    "title": "Keep your<br><em>receipt</em>",
+    "sub": "Every line can be refunded.",
+    "rows": [
+      {
+        "label": "Today",
+        "note": "free",
+        "items": [
+          1,
+          3
+        ]
+      },
+      {
+        "label": "This week",
+        "note": "costs one post",
+        "items": [
+          2
+        ]
+      },
+      {
+        "label": "This month",
+        "note": "costs one ask",
+        "items": [
+          4,
+          5
+        ]
+      }
+    ],
+    "note": "Save this. What did you pay?"
+  },
+  "caption": "Building in secret is not free. Here is the bill.\n\n1. No feedback costs your weekends\n2. No audience costs your launch day\n3. No deadline costs your focus\n4. No early fans costs word of mouth\n5. No proof costs trust\n\nWhat did you pay?\n\nSave this so you can find it later.\nFollow Behind the Tap for more like this.\n\n#buildinpublic #indiehackers #saas #startup #solofounder #sideproject #appdevelopment #founders\n",
+  "template": "receipt"
+}

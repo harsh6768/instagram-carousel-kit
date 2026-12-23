@@ -1,0 +1,35 @@
+<!-- A till receipt that prints one line at a time: the cover lists the items like a bill. The sticker field is the price. Best for costs, trade-offs and what a mistake really takes. Needs no drawings. -->
+<!-- == css == -->
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Rubik+Mono+One&family=Permanent+Marker&display=block');
+@font-face{font-family:'Plus Jakarta Sans';src:url('$fonts/PlusJakartaSans-ExtraBold.ttf');font-weight:800}
+@font-face{font-family:'JetBrains Mono';src:url('$fonts/JetBrainsMono-Bold.ttf');font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}p{text-wrap:balance}
+body{width:1080px;height:1350px;position:relative;overflow:hidden}
+.top,.foot{position:absolute;display:flex;justify-content:space-between;align-items:center;z-index:9}.top span{display:flex;align-items:center;gap:14px}.top img{width:48px;height:48px;border-radius:50%}.bar{display:flex;gap:7px}
+h1 em,.foot b{font-style:normal}
+body{font:400 54px/1.04 VT323,monospace;color:#1c1b1a;background:#ff5a1f}
+.dots{position:absolute;inset:0;background:radial-gradient(#d9420c 5px,#0000 6px) 0 0/36px 36px}
+.slot{position:absolute;left:44px;right:44px;top:112px;height:64px;background:#1c1b1a;border-radius:32px;z-index:1}.slot:after{content:"";position:absolute;left:34px;right:34px;top:24px;height:16px;background:#000;border-radius:8px}
+.pw{position:absolute;left:104px;right:104px;top:146px;bottom:112px;filter:drop-shadow(16px 18px 0 #a82f05);z-index:2}.paper{position:absolute;inset:0;background:linear-gradient(#0005,#0000 26px),repeating-linear-gradient(0deg,#0000 0 5px,#00000007 5px 6px),#fbfaf5;padding:52px 52px 50px;display:flex;flex-direction:column;clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),98.75% 100% ,97.50% calc(100% - 22px),96.25% 100% ,95.00% calc(100% - 22px),93.75% 100% ,92.50% calc(100% - 22px),91.25% 100% ,90.00% calc(100% - 22px),88.75% 100% ,87.50% calc(100% - 22px),86.25% 100% ,85.00% calc(100% - 22px),83.75% 100% ,82.50% calc(100% - 22px),81.25% 100% ,80.00% calc(100% - 22px),78.75% 100% ,77.50% calc(100% - 22px),76.25% 100% ,75.00% calc(100% - 22px),73.75% 100% ,72.50% calc(100% - 22px),71.25% 100% ,70.00% calc(100% - 22px),68.75% 100% ,67.50% calc(100% - 22px),66.25% 100% ,65.00% calc(100% - 22px),63.75% 100% ,62.50% calc(100% - 22px),61.25% 100% ,60.00% calc(100% - 22px),58.75% 100% ,57.50% calc(100% - 22px),56.25% 100% ,55.00% calc(100% - 22px),53.75% 100% ,52.50% calc(100% - 22px),51.25% 100% ,50.00% calc(100% - 22px),48.75% 100% ,47.50% calc(100% - 22px),46.25% 100% ,45.00% calc(100% - 22px),43.75% 100% ,42.50% calc(100% - 22px),41.25% 100% ,40.00% calc(100% - 22px),38.75% 100% ,37.50% calc(100% - 22px),36.25% 100% ,35.00% calc(100% - 22px),33.75% 100% ,32.50% calc(100% - 22px),31.25% 100% ,30.00% calc(100% - 22px),28.75% 100% ,27.50% calc(100% - 22px),26.25% 100% ,25.00% calc(100% - 22px),23.75% 100% ,22.50% calc(100% - 22px),21.25% 100% ,20.00% calc(100% - 22px),18.75% 100% ,17.50% calc(100% - 22px),16.25% 100% ,15.00% calc(100% - 22px),13.75% 100% ,12.50% calc(100% - 22px),11.25% 100% ,10.00% calc(100% - 22px),8.75% 100% ,7.50% calc(100% - 22px),6.25% 100% ,5.00% calc(100% - 22px),3.75% 100% ,2.50% calc(100% - 22px),1.25% 100% ,0.00% calc(100% - 22px))}
+.top{left:56px;right:56px;top:38px;font-size:42px}.foot{left:56px;right:56px;bottom:32px;font-size:42px}.bar i{width:12px;height:32px;background:#b53c0c}.bar i.on{background:#1c1b1a}
+.big{font-family:'Rubik Mono One';text-transform:uppercase;line-height:.98;letter-spacing:-.055em;font-weight:400}h1 em{color:#fff;background:#1c1b1a;padding:0 .12em;margin-left:-.06em}
+.dash{border-top:5px dashed #1c1b1a;margin:24px 0}.ln{display:flex;align-items:baseline;gap:12px;font-size:50px;white-space:nowrap}.ln i{flex:1;border-bottom:5px dotted #1c1b1a88;height:.6em}
+.code{flex:0 0 74px;margin-top:auto;background:repeating-linear-gradient(90deg,#1c1b1a 0 6px,#0000 6px 12px,#1c1b1a 12px 15px,#0000 15px 25px,#1c1b1a 25px 35px,#0000 35px 40px,#1c1b1a 40px 43px,#0000 43px 53px)}
+.stamp{align-self:flex-end;font:400 58px/1 'Permanent Marker';color:#d9230f;border:8px solid #d9230f;border-radius:14px;padding:14px 24px 16px;rotate:-7deg;margin:22px 4px 26px;text-align:center}.stamp small{display:block;font:400 38px/1 VT323;margin-bottom:4px}
+.inv{background:#1c1b1a;color:#fff;margin:0 -24px;padding:22px 24px 26px;font-size:62px;line-height:.98}.inv small{display:block;font-size:42px;color:#ffb08f;margin-bottom:8px}
+.row{font-size:52px;margin-top:10px}.row small{font-size:42px;margin-left:16px;color:#5a5650}.chips{font-size:45px;display:flex;flex-wrap:wrap;column-gap:44px}.chips span{white-space:nowrap}.chips span:before{content:"[ ] "}
+.paper>*{flex-shrink:0}body:has(.on-cover) .tot{max-width:600px}.on-cover{right:40px;bottom:84px;width:220px;z-index:5}
+<!-- == page == -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>$css</style></head><body class="$kind n$number" style="--n:$number;--t:$total;--c:$count"><div class="dots"></div><div class="slot"></div>$body<div class="top"><span>$logo$brand</span><span>$pill</span></div><div class="foot"><span class="bar">$bar</span><span>$next</span></div><script>document.body.offsetHeight;document.fonts.ready.then(()=>{const p=document.querySelector(".paper");let z=1;while(p.lastElementChild.getBoundingClientRect().bottom>p.getBoundingClientRect().bottom-40&&z>.6){z-=.02;[...p.children].forEach(c=>c.style.zoom=z)}})</script></body></html>
+<!-- == cover == -->
+<div class="pw"><div class="paper"><p style="text-align:center;font-size:52px">*** $kicker ***</p><h1 class="big" style="font-size:86px;margin-top:22px">$title</h1><div class="dash"></div><div style="flex:1;display:flex;flex-direction:column;justify-content:space-evenly">$tiles</div><div class="dash"></div><p class="tot" style="font-size:66px;line-height:.95">$sub</p></div></div>
+<!-- == tile == -->
+<p class="ln">$name<i></i>$sticker</p>
+<!-- == item == -->
+<div class="pw"><div class="paper"><p style="display:flex;justify-content:space-between;font-size:46px"><span>ITEM 00$i</span><span>QTY 1</span></p><div class="dash" style="margin:14px 0 26px"></div><p class="big $length" style="font-size:88px">$name</p><p style="margin-top:26px;font-size:60px">$what</p><p class="stamp"><small>you pay with</small>$sticker</p><p class="inv"><small>$label_how</small>$how</p><p style="margin:24px 0;font-size:50px">$label_best: $best</p><div class="code"></div></div></div>
+<!-- == end == -->
+<div class="pw"><div class="paper"><h1 class="big" style="font-size:84px">$title</h1><p style="margin-top:20px;font-size:54px">$sub</p><div class="dash"></div>$rows<div class="dash"></div><p style="font-size:58px">$note</p><div class="code"></div></div></div>
+<!-- == row == -->
+<div class="row">$label<small>$note</small><div class="chips">$chips</div></div>
+<!-- == chip == -->
+<span>$name</span>

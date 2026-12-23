@@ -1,0 +1,40 @@
+<!-- Yellow road signs with one blunt order. Best for warnings, "stop doing this" posts and short rules. -->
+<!-- == css == -->
+@import url('https://fonts.googleapis.com/css2?family=Overpass:wght@700;900&display=block');
+@font-face{font-family:'Plus Jakarta Sans';src:url('$fonts/PlusJakartaSans-ExtraBold.ttf');font-weight:800}
+@font-face{font-family:'JetBrains Mono';src:url('$fonts/JetBrainsMono-Bold.ttf');font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+p{text-wrap:balance}
+body{width:1080px;height:1350px;background:#ffc400;color:#111;font-family:Overpass,sans-serif;font-weight:700;position:relative;overflow:hidden}
+.edge{position:absolute;inset:26px;border:9px solid #111;border-radius:52px}
+.in{position:absolute;left:92px;right:92px;top:0;bottom:0}
+.top{position:absolute;left:92px;right:92px;top:78px;display:flex;justify-content:space-between;align-items:center;font-size:29px}.top span{display:flex;align-items:center;gap:14px}.top img{width:50px;height:50px;border-radius:10px}
+.foot{position:absolute;left:92px;right:92px;bottom:76px;display:flex;justify-content:space-between;align-items:center;font-size:31px}.foot b{font-weight:900}
+.bar{display:flex;gap:9px}.bar i{width:30px;height:12px;background:#1112;border:2px solid #111}.bar i.on{background:#111}
+h1,h2{font-weight:900;line-height:.93;letter-spacing:-7px;text-transform:uppercase}
+.kick{display:inline-block;background:#111;color:#ffc400;font-weight:900;font-size:44px;line-height:1;padding:20px 26px 12px;margin-top:172px}
+h1 em{font-style:normal;background:#111;color:#ffc400;display:inline-block;line-height:.8;padding:.17em .1em .05em;margin:.07em 0 0 -.03em}
+.sub{font-size:48px;line-height:1.22}
+.dia{position:absolute;right:26px;top:176px;width:178px;height:178px;background:#111;transform:rotate(45deg);border-radius:20px}.dia b{position:absolute;inset:0;display:grid;place-items:center;transform:rotate(-45deg);color:#ffc400;font-weight:900;font-size:116px;line-height:1;padding-top:14px}
+.short{font-size:116px;max-width:690px}.long{font-size:106px;max-width:690px}.nm{margin-top:190px;}
+.what{font-size:46px;line-height:1.2;margin-top:22px}
+.plate{}.go{background:#0b6b3a;color:#fff;border-radius:28px;padding:30px 40px 26px;box-shadow:inset 0 0 0 6px #0b6b3a,inset 0 0 0 11px #fff}.go b{font-size:31px;font-weight:900}.go p{font-size:48px;font-weight:900;line-height:1.1;margin-top:10px;letter-spacing:-1px}
+.q{font-size:36px;line-height:1.2;margin-top:22px}
+.item .in{display:flex;flex-direction:column;padding-bottom:146px}.art{flex:1;min-height:0;display:flex}.art svg{width:100%;height:100%;display:block}.art:has(svg:empty){visibility:hidden}
+.art{--ink:#111;--fill:#ffc400;--pop:#111;--on:#ffc400;margin:22px 0}
+.row{border-top:9px solid #111;padding:20px 0 18px}.row strong{font-weight:900;font-size:60px;line-height:1;letter-spacing:-2px}.row small{font-size:36px;margin-left:18px}.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}.chips:empty{display:none}.chips span{background:#111;color:#ffc400;font-size:35px;line-height:1;padding:17px 22px 11px}
+body:has(.on-cover) .cv{max-width:540px!important}.on-cover{right:76px;bottom:120px;width:330px}
+<!-- == page == -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>$css</style></head><body class="$kind"><div class="edge"></div>$body<div class="top"><span>$logo$brand</span><span>$pill</span></div><div class="foot"><div class="bar">$bar</div><span>$next</span></div></body></html>
+<!-- == cover == -->
+<div class="in"><div class="kick">$kicker</div><h1 style="font-size:166px;margin-top:40px">$title</h1><p class="sub cv" style="position:absolute;bottom:160px;max-width:800px">$sub</p></div>
+<!-- == tile == -->
+
+<!-- == item == -->
+<div class="dia" style="right:92px"><b>$i</b></div><div class="in"><h2 class="nm $length">$name</h2><p class="what">$what</p><div class="art">$art</div><div class="plate"><div class="go"><b>$label_how</b><p>$how</p></div><p class="q">$label_best: $best</p></div></div>
+<!-- == end == -->
+<div class="in"><h1 style="font-size:108px;margin-top:158px">$title</h1><p class="sub" style="font-size:40px;margin:26px 0 24px">$sub</p>$rows<p style="border-top:9px solid;padding-top:22px;font-size:42px;font-weight:900;line-height:1.15">$note</p></div>
+<!-- == row == -->
+<div class="row"><strong>$label</strong><small>$note</small><div class="chips">$chips</div></div>
+<!-- == chip == -->
+<span>$name</span>

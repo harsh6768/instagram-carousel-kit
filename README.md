@@ -41,9 +41,11 @@ The finished deck is in [`examples/startup-jobs`](examples/startup-jobs). Make i
 | `python3 carousel.py mascots` | Lists the mascots and their colours |
 | `python3 carousel.py make my-post --mascot frog --mascot-color pink --mascot-look 3d` | Adds a mascot, in the colour and look you choose |
 
-Every template uses the same `deck.json`, so you can switch design without rewriting anything.
+Every template uses the same `deck.json`, so you can switch design without rewriting anything. A deck written for a template that needs no drawings leaves an empty frame in one that shows them, so add drawings before you switch.
 
 ## Templates
+
+There are 16: eight for everyday posts, then [eight with a hook on the cover](#hook-templates).
 
 **panel**: bold colour panel on white. Best for tools, lists and comparisons.
 
@@ -76,6 +78,74 @@ Every template uses the same `deck.json`, so you can switch design without rewri
 **retro**: old computer windows on a soft desktop. Best for tools, apps and builder posts.
 
 ![retro](docs/retro.png)
+
+## Hook templates
+
+The first slide of these eight is built to stop people scrolling. Each one has a finished 7-slide post in `examples/`: open its `deck.json` to see how the text is written, or make it with `python3 carousel.py make examples/redpen`. They load their fonts from Google Fonts, so make them while online.
+
+**redpen**: crosses out something people believe and writes the truth in red pen. Best for myths and mistakes. Put the wrong belief in `kicker` and the truth in `title`; each item name is a wrong idea. [Example deck](examples/redpen/deck.json)
+
+![Seven slides in the redpen style](docs/redpen.webp)
+
+```
+/instagram-carousel redpen 5 beliefs that stop your app from growing
+```
+
+**headline**: a newspaper front page. Best for surprising stories, lessons and trends. [Example deck](examples/headline/deck.json)
+
+![Seven slides in the headline style](docs/headline.webp)
+
+```
+/instagram-carousel headline why good apps launch and nobody notices
+```
+
+**roadsign**: a yellow warning sign with one blunt order. Best for "stop doing this" posts and short rules. [Example deck](examples/roadsign/deck.json)
+
+![Seven slides in the roadsign style](docs/roadsign.webp)
+
+```
+/instagram-carousel roadsign stop adding features, fix these 5 things first
+```
+
+**search**: a question typed into a search bar, answered one slide at a time. Best for questions people really ask. `sticker` is the search on each slide. [Example deck](examples/search/deck.json)
+
+![Seven slides in the search style](docs/search.webp)
+
+```
+/instagram-carousel search why is nobody using my app
+```
+
+**roadtrip**: one road that continues across every slide while the day turns to night. Best for steps, plans and journeys. Needs no drawings. [Example deck](examples/roadtrip/deck.json)
+
+![Seven slides in the roadtrip style](docs/roadtrip.webp)
+
+```
+/instagram-carousel roadtrip from an idea to your first 10 users
+```
+
+**stack**: a tower that gains a block with every swipe. Best for things to do in order. Needs no drawings. [Example deck](examples/stack/deck.json)
+
+![Seven slides in the stack style](docs/stack.webp)
+
+```
+/instagram-carousel stack build your product in this order
+```
+
+**cutout**: a torn-paper collage with a title cut from magazines. Best for strong opinions and bold advice. Drawings become stickers. [Example deck](examples/cutout/deck.json)
+
+![Seven slides in the cutout style](docs/cutout.webp)
+
+```
+/instagram-carousel cutout nobody cares about your app, 5 ways to change that
+```
+
+**receipt**: a till receipt for a bad habit. Best for costs and mistakes. `sticker` is the price of each item, so write what it costs people. Needs no drawings. [Example deck](examples/receipt/deck.json)
+
+![Seven slides in the receipt style](docs/receipt.webp)
+
+```
+/instagram-carousel receipt what building in secret costs you
+```
 
 ## Mascots
 
@@ -133,6 +203,8 @@ More examples:
 /instagram-carousel night how RAG works
 /instagram-carousel rivet 3 websites to sell your app
 /instagram-carousel mvp free tools to build your first app
+/instagram-carousel roadtrip from an idea to your first 10 users
+/instagram-carousel redpen 5 myths about launching an app
 /instagram-carousel 5 free tools for solo founders
 /instagram-carousel retro 5 free tools for solo founders, with the pink bunny in 3d
 /instagram-carousel rivet 3 websites to sell your app, no mascot

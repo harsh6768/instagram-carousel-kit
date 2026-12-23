@@ -1,0 +1,102 @@
+{
+  "brand": {
+    "name": "Behind the Tap",
+    "logo": "../../example/logo.png",
+    "accent": "#2F6BFF"
+  },
+  "tag": "Marketing",
+  "unit": "Rule",
+  "labels": [
+    "Try this",
+    "Ask yourself"
+  ],
+  "cover": {
+    "kicker": "5 ways to change that",
+    "title": "Nobody<br>cares about<br>your <em>app</em>",
+    "sub": "They care about their own problem. Start there."
+  },
+  "items": [
+    {
+      "name": "Start with pain",
+      "color": "#2F6BFF",
+      "color2": "#6E9BFF",
+      "sticker": "pain first",
+      "what": "Your features are boring. Their problem is not.",
+      "how": "Open with the problem. Show the app last.",
+      "best": "Would they say \"that is me\"?",
+      "art": "<defs><pattern id=\"h\" width=\"16\" height=\"16\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(30)\"><circle cx=\"8\" cy=\"8\" r=\"5\" fill=\"#141414\"/></pattern></defs><g stroke=\"#141414\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M530 6L320 262h134l-54 202 232-280H488z\" fill=\"#ffd400\"/></g><path d=\"M530 6L320 262h60L560 40z\" fill=\"url(#h)\" opacity=\".5\"/><path d=\"M250 120l-70-34M236 220h-84M700 130l74-40M716 246h82\" stroke=\"#141414\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>"
+    },
+    {
+      "name": "Show your face",
+      "color": "#E5484D",
+      "color2": "#F27A7E",
+      "sticker": "be a person",
+      "what": "People follow people. A logo has no story.",
+      "how": "Post one photo of you building it.",
+      "best": "Do they know who made this?",
+      "art": "<defs><pattern id=\"h\" width=\"16\" height=\"16\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(30)\"><circle cx=\"8\" cy=\"8\" r=\"5\" fill=\"#141414\"/></pattern></defs><g stroke=\"#141414\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M120 240Q476-50 832 240Q476 510 120 240Z\" fill=\"#fff\"/><circle cx=\"476\" cy=\"236\" r=\"126\" fill=\"#1f4dff\"/></g><circle cx=\"476\" cy=\"236\" r=\"122\" fill=\"url(#h)\" opacity=\".45\"/><circle cx=\"476\" cy=\"236\" r=\"58\" fill=\"#141414\"/><circle cx=\"512\" cy=\"196\" r=\"24\" fill=\"#fff\"/><path d=\"M210 96l-46-60M330 40l-24-66M476 18v-60M622 40l24-66M742 96l46-60\" stroke=\"#141414\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>"
+    },
+    {
+      "name": "Say it simply",
+      "color": "#12A150",
+      "color2": "#3FC57A",
+      "sticker": "keep it plain",
+      "what": "If your mum does not get it, neither do they.",
+      "how": "Explain it in one line with no tech words.",
+      "best": "Can a child repeat it?",
+      "art": "<defs><pattern id=\"h\" width=\"16\" height=\"16\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(30)\"><circle cx=\"8\" cy=\"8\" r=\"5\" fill=\"#141414\"/></pattern></defs><g stroke=\"#141414\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M150 230Q300 60 410 96Q476 124 542 96Q652 60 802 230Q650 440 476 440Q302 440 150 230Z\" fill=\"#ff4a26\"/><path d=\"M220 232Q400 180 476 206Q552 180 732 232Q600 330 476 330Q352 330 220 232Z\" fill=\"#141414\"/></g><path d=\"M262 226Q400 188 476 212Q552 188 690 226Q590 262 476 262Q362 262 262 226Z\" fill=\"#fff\"/><path d=\"M190 270Q320 420 476 424Q632 420 762 270Q640 384 476 384Q312 384 190 270Z\" fill=\"url(#h)\" opacity=\".55\"/>"
+    },
+    {
+      "name": "Show up daily",
+      "color": "#7C4DFF",
+      "color2": "#A483FF",
+      "sticker": "every day",
+      "what": "They missed your launch. They were at lunch.",
+      "how": "Post one small lesson every day.",
+      "best": "What did I share today?",
+      "art": "<defs><pattern id=\"h\" width=\"16\" height=\"16\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(30)\"><circle cx=\"8\" cy=\"8\" r=\"5\" fill=\"#141414\"/></pattern></defs><g stroke=\"#141414\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M330 420l-44 46M622 420l44 46\" stroke-width=\"26\"/><circle cx=\"318\" cy=\"84\" r=\"62\" fill=\"#ff4a26\"/><circle cx=\"634\" cy=\"84\" r=\"62\" fill=\"#ff4a26\"/><circle cx=\"476\" cy=\"256\" r=\"196\" fill=\"#ffd400\"/><circle cx=\"476\" cy=\"256\" r=\"146\" fill=\"#fff\"/></g><path d=\"M476 60a196 196 0 0 1 0 392a146 196 0 0 0 0-392z\" fill=\"url(#h)\" opacity=\".35\"/><path d=\"M476 256V150M476 256l74 44\" stroke=\"#141414\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" style=\"stroke-width:18\"/><circle cx=\"476\" cy=\"256\" r=\"15\" fill=\"#ff4a26\"/><path d=\"M476 122v14M476 376v14M342 256h14M596 256h14\" stroke=\"#141414\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>"
+    },
+    {
+      "name": "Ask out loud",
+      "color": "#D9650B",
+      "color2": "#F28C3B",
+      "sticker": "one ask",
+      "what": "Hoping is not a plan. Nobody can read your mind.",
+      "how": "End every post with one clear ask.",
+      "best": "What should they do next?",
+      "art": "<defs><pattern id=\"h\" width=\"16\" height=\"16\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(30)\"><circle cx=\"8\" cy=\"8\" r=\"5\" fill=\"#141414\"/></pattern></defs><g stroke=\"#141414\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M330 300l44 150h84l-36-150z\" fill=\"#141414\"/><path d=\"M230 160h140v160H230a40 40 0 0 1-40-40v-80a40 40 0 0 1 40-40z\" fill=\"#fff\"/><path d=\"M370 160L650 30v420L370 320z\" fill=\"#1f4dff\"/><ellipse cx=\"650\" cy=\"240\" rx=\"54\" ry=\"210\" fill=\"#ffd400\"/></g><path d=\"M370 240L650 240v206L370 320z\" fill=\"url(#h)\" opacity=\".5\"/><ellipse cx=\"654\" cy=\"240\" rx=\"20\" ry=\"80\" fill=\"#141414\"/><path d=\"M752 130l80-50M772 240h96M752 350l80 50\" stroke=\"#141414\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" style=\"stroke-width:16\"/>"
+    }
+  ],
+  "end": {
+    "title": "Make them<br><em>care</em>",
+    "sub": "Pick one. Do it today.",
+    "rows": [
+      {
+        "label": "Today",
+        "note": "takes ten minutes",
+        "items": [
+          1,
+          3
+        ]
+      },
+      {
+        "label": "This week",
+        "note": "be a person",
+        "items": [
+          2
+        ]
+      },
+      {
+        "label": "Every day",
+        "note": "keep going",
+        "items": [
+          4,
+          5
+        ]
+      }
+    ],
+    "note": "Save this. Which one is hardest?"
+  },
+  "caption": "Nobody cares about your app. They care about their own problem.\n\n1. Start with the pain, not the features\n2. Show your face\n3. Say it in one simple line\n4. Show up every day\n5. End every post with one clear ask\n\nWhich one is hardest for you?\n\nSave this so you can find it later.\nFollow Behind the Tap for more like this.\n\n#marketing #indiehackers #buildinpublic #solofounder #startup #saas #contentmarketing #founders\n",
+  "template": "cutout"
+}

@@ -1,0 +1,102 @@
+{
+  "brand": {
+    "name": "Behind the Tap",
+    "logo": "../../example/logo.png",
+    "accent": "#2F6BFF"
+  },
+  "tag": "Building",
+  "unit": "Block",
+  "labels": [
+    "Do this first",
+    "Solid when"
+  ],
+  "cover": {
+    "kicker": "Most people start at the top",
+    "title": "Build<br>it in<br>this<br><em>order</em>",
+    "sub": "Swipe to stack your product, one block at a time."
+  },
+  "items": [
+    {
+      "name": "Problem",
+      "color": "#2F6BFF",
+      "color2": "#6E9BFF",
+      "sticker": "pain",
+      "what": "Everything sits on this. If nobody has it, the rest falls.",
+      "how": "Find it in their own words.",
+      "best": "people complain about it already",
+      "art": ""
+    },
+    {
+      "name": "People",
+      "color": "#E5484D",
+      "color2": "#F27A7E",
+      "sticker": "who",
+      "what": "A small group you can really reach.",
+      "how": "List 20 of them by name.",
+      "best": "you know where they hang out",
+      "art": ""
+    },
+    {
+      "name": "One feature",
+      "color": "#12A150",
+      "color2": "#3FC57A",
+      "sticker": "core",
+      "what": "The one thing that fixes the problem.",
+      "how": "Finish it before you start another.",
+      "best": "it works without you there",
+      "art": ""
+    },
+    {
+      "name": "Price",
+      "color": "#7C4DFF",
+      "color2": "#A483FF",
+      "sticker": "money",
+      "what": "A price tells you who really needs it.",
+      "how": "Put a number on the page today.",
+      "best": "a stranger has paid",
+      "art": ""
+    },
+    {
+      "name": "Launch",
+      "color": "#D9650B",
+      "color2": "#F28C3B",
+      "sticker": "loud",
+      "what": "Now it is worth being loud.",
+      "how": "Post it in every place they read.",
+      "best": "new people arrive without you",
+      "art": ""
+    }
+  ],
+  "end": {
+    "title": "Check<br>your <em>base</em>",
+    "sub": "A wobbly top is a base problem.",
+    "rows": [
+      {
+        "label": "Weak base",
+        "note": "fix these first",
+        "items": [
+          1,
+          2
+        ]
+      },
+      {
+        "label": "Weak middle",
+        "note": "then these",
+        "items": [
+          3,
+          4
+        ]
+      },
+      {
+        "label": "Then go loud",
+        "note": "last",
+        "items": [
+          5
+        ]
+      }
+    ],
+    "note": "Save this. Which block is loose?"
+  },
+  "caption": "Most people start at the top. Build it in this order instead.\n\n1. Problem: find it in their own words\n2. People: list 20 of them by name\n3. One feature: finish it before the next\n4. Price: put a number on the page\n5. Launch: now be loud\n\nWhich block is loose in yours?\n\nSave this so you can find it later.\nFollow Behind the Tap for more like this.\n\n#buildinpublic #indiehackers #saas #startup #solofounder #sideproject #appdevelopment #founders\n",
+  "template": "stack"
+}

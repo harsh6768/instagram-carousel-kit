@@ -26,7 +26,7 @@ The first line is a comment that says what the template looks like and what it i
 
 **Item names:** `$i $unit $name $color $color2 $sticker $what $how $best $label_how $label_best $art $length $parity`
 
-**Optional fields in `deck.json`:** `rivet` shows all except `catch`. `shot` works in every template.
+**Optional fields in `deck.json`:** `rivet` shows all except `catch`. `shot` works in every template that shows a drawing.
 
 | Field on an item | What it does | If you leave it out |
 |---|---|---|
@@ -48,6 +48,20 @@ The first line is a comment that says what the template looks like and what it i
 - `$bar` is one `<i>` per slide, with the class `on` up to the current one.
 - `$kind` is `cover`, `item` or `end`.
 - Write `${color}55` when text follows a name directly. Write `$$` for a real dollar sign.
+
+## Templates that use the text in their own way
+
+| Template | How to write for it |
+|---|---|
+| `redpen` | `kicker` is the wrong belief and is crossed out. `title` is the truth. Each `name` is a wrong idea and is crossed out too |
+| `roadsign` | `title` is one short order. `kicker` is a word such as Warning |
+| `search` | `title` is the question as people type it. `sticker` is the search on each slide. `kicker` is not shown |
+| `receipt` | `sticker` is the price, shown as "you pay with ...". `sub` is the total |
+| `roadtrip`, `stack`, `receipt` | No drawings. Set `art` to an empty string |
+
+`examples/` has a finished deck for each of these, and for `headline` and `cutout`.
+
+To continue a picture across slides, or build one up, put `style="--n:$number;--t:$total"` on the body in `page` and use those numbers in your `css`. `roadtrip` and `stack` show how. A template can also have a small script, for example to shrink a long title.
 
 ## Before you share it
 

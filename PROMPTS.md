@@ -31,12 +31,12 @@ Every idea must be something a reader would save. No vague advice.
 
 ## Prompt 2: make the deck (the main one)
 
-Paste this together with `example/deck.json`, so the AI can copy the format.
+Paste this together with `example/deck.json`, so the AI can copy the format. For redpen, headline, roadsign, search, roadtrip, stack, cutout or receipt, attach `examples/<template>/deck.json` instead.
 
 ```
 Make an Instagram carousel for [PAGE NAME] about: [TOPIC].
 Audience: [AUDIENCE].
-Template: [panel, notebook, night, rivet, mvp, loud, chat or retro].
+Template: [panel, notebook, night, rivet, mvp, loud, chat, retro, redpen, headline, roadsign, search, roadtrip, stack, cutout or receipt].
 Return one JSON file in exactly the same format as the example deck.json I attached, with "template" set to that name. Return only the JSON.
 
 CONTENT

@@ -1,0 +1,40 @@
+<!-- A newspaper front page with one huge headline. Best for surprising stories, lessons and trends. -->
+<!-- == css == -->
+@import url('https://fonts.googleapis.com/css2?family=League+Gothic&family=Newsreader:opsz,wght@6..72,500;6..72,700&family=UnifrakturCook:wght@700&display=block');
+@font-face{font-family:'Plus Jakarta Sans';src:url('$fonts/PlusJakartaSans-ExtraBold.ttf');font-weight:800}
+@font-face{font-family:'JetBrains Mono';src:url('$fonts/JetBrainsMono-Bold.ttf');font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+p{text-wrap:balance}
+body{width:1080px;height:1350px;background:#efece3;color:#141414;font-family:Newsreader,serif;font-weight:500;position:relative;overflow:hidden}
+.in{position:absolute;left:60px;right:60px;top:222px;bottom:108px}
+.top{position:absolute;left:60px;right:60px;top:44px;text-align:center}
+.mast{font:700 88px/1 UnifrakturCook,serif;white-space:nowrap}.top img{display:none}
+.line{display:flex;justify-content:space-between;border-top:3px solid;border-bottom:3px solid;margin-top:16px;padding:7px 2px 5px;font-size:25px}
+.foot{position:absolute;left:60px;right:60px;bottom:40px;display:flex;justify-content:space-between;font-size:28px;border-top:3px solid;padding-top:12px}
+h1,h2{font-family:'League Gothic';font-weight:400;text-transform:uppercase;line-height:.88;letter-spacing:-1px}h1 em{font-style:normal;color:#b3121d}
+.kick{font-weight:700;font-size:36px;margin:6px 0 18px}
+.sub{font-size:44px;line-height:1.2}
+.inside{position:absolute;left:0;right:0;bottom:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));border-top:3px solid;padding-top:16px}.inside div{padding:0 12px;border-left:1.5px solid #888;font-size:25px;line-height:1.12}.inside div:first-child{border:0;padding-left:0}.inside b{display:block;font:400 46px/1 'League Gothic'}
+.short{font-size:184px;white-space:nowrap}.long{font-size:166px;white-space:nowrap}
+.lead{font-size:50px;line-height:1.2;margin-top:22px}.lead:first-letter{font:400 178px/.76 'League Gothic';float:left;margin:12px 16px 0 0;color:#b3121d}
+.box{background:#141414;color:#efece3;padding:28px 38px 32px;display:grid;grid-template-columns:1.9fr 1fr;gap:40px}
+.box b{font:400 40px/1 'League Gothic';text-transform:uppercase;letter-spacing:1px}.box p{font-size:42px;line-height:1.18;margin-top:12px}.box div+div{border-left:2px solid #777;padding-left:34px}
+.item .in{display:flex;flex-direction:column;padding-bottom:24px}.art{flex:1;min-height:0;display:flex}.art svg{width:100%;height:100%;display:block}.art:has(svg:empty){visibility:hidden}
+.art{--ink:#141414;--fill:#efece3;--pop:#b3121d;--on:#efece3;margin:30px 0 26px;border:3px solid;background:radial-gradient(#8a867b 2.6px,transparent 3px) 0 0/11px 11px,#d9d5c8;padding:16px}
+.cover .line span:nth-child(2),.end .line span:nth-child(2){display:none}
+.row{border-top:3px solid;padding:20px 0 24px}.row strong{font:400 74px/1 'League Gothic';text-transform:uppercase}.row small{font-size:36px;margin-left:18px}.chips{font-size:42px;line-height:1.25;margin-top:4px;font-weight:700}.chips span+span{margin-left:.6em}
+.on-cover{right:46px;bottom:250px;width:300px}
+<!-- == page == -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>$css</style></head><body class="$kind"><div class="top"><div class="mast">$brand</div><div class="line"><span>$tag</span><span>$pill</span><span>Page $number of $total</span></div></div>$body<div class="foot"><span></span><span>$next</span></div></body></html>
+<!-- == cover == -->
+<div class="in"><p class="kick">$kicker</p><h1 style="font-size:206px">$title</h1><p class="sub" style="margin-top:26px;max-width:800px">$sub</p><div class="inside">$tiles</div></div>
+<!-- == tile == -->
+<div><b>$i</b>$name</div>
+<!-- == item == -->
+<div class="in"><h2 class="$length">$name</h2><p class="lead">$what</p><div class="art">$art</div><div class="box"><div><b>$label_how</b><p>$how</p></div><div><b>$label_best</b><p>$best</p></div></div></div>
+<!-- == end == -->
+<div class="in"><h1 style="font-size:158px;margin-top:4px">$title</h1><p class="sub" style="margin:14px 0 22px">$sub</p>$rows<p style="border-top:3px solid;padding-top:20px;font-size:44px;font-weight:700;color:#b3121d">$note</p></div>
+<!-- == row == -->
+<div class="row"><strong>$label</strong><small>$note</small><div class="chips">$chips</div></div>
+<!-- == chip == -->
+<span>$name</span>

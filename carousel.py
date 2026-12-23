@@ -252,17 +252,23 @@ def cmd_mascots(args):
 def cmd_pick(args):
     """Open a page to choose a style and a mascot by looking at them. It gives the command to copy."""
     colours, page = [mascots.CLASSIC, *mascots.COLOURS], HERE / "picker"
-    pictures, example = "../mascots3d", "../docs/startup-jobs.webp"
+    pictures, posts = "../mascots3d", "../docs"
+    examples = {p.parent.name: p.parent.name for p in (HERE / "examples").glob("*/deck.json") if p.parent.name in template_names()}
+    examples["rivet"] = "startup-jobs"  # one full post per style, for the styles that have one
     if args.site:
         page = Path(args.site).resolve()
         shutil.copytree(HERE / "picker", page, dirs_exist_ok=True)
         shutil.copytree(HERE / "mascots3d", page / "mascots3d", dirs_exist_ok=True)
-        shutil.copy(HERE / "docs" / "startup-jobs.webp", page)
+        (page / "posts").mkdir(exist_ok=True)
+        for name in examples.values():
+            shutil.copy(HERE / "docs" / f"{name}.webp", page / "posts")
+        shutil.copy(HERE / "docs" / "startup-jobs.webp", page)  # the old address, for saved links
         (page / ".nojekyll").touch()  # so GitHub Pages serves the files as they are
-        pictures, example = "mascots3d", "startup-jobs.webp"
+        pictures, posts = "mascots3d", "posts"
     data = {
         "pictures": pictures,
-        "example": example,
+        "posts": posts,
+        "examples": examples,
         "templates": template_names(),
         "covers": [f.stem for f in (page / "covers").glob("*.webp")],
         "places": json.loads((page / "covers" / "places.json").read_text(encoding="utf-8")),  # mascot left, top and width in %

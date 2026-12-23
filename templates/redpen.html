@@ -1,0 +1,42 @@
+<!-- A typed page corrected in red pen: the cover crosses out a belief (kicker) and writes the truth (title). Best for myths and mistakes, with the wrong idea as each item name. -->
+<!-- == css == -->
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&family=Covered+By+Your+Grace&display=block');
+@font-face{font-family:'Plus Jakarta Sans';src:url('$fonts/PlusJakartaSans-ExtraBold.ttf');font-weight:800}
+@font-face{font-family:'JetBrains Mono';src:url('$fonts/JetBrainsMono-Bold.ttf');font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+p{text-wrap:balance}
+body{width:1080px;height:1350px;background:#f6f4ee;color:#1b1b1b;font-family:'Courier Prime',monospace;font-weight:700;position:relative;overflow:hidden}
+body:before{content:"";position:absolute;left:112px;top:0;bottom:0;border-left:3px solid #d9203255}
+.in{position:absolute;left:156px;right:72px;top:0;bottom:0}
+.top{position:absolute;left:156px;right:72px;top:58px;display:flex;justify-content:space-between;align-items:center;font-size:28px;color:#55534d}
+.top span{display:flex;align-items:center;gap:14px}.top img{width:46px;height:46px;border-radius:8px}
+.foot{position:absolute;left:156px;right:72px;bottom:54px;display:flex;justify-content:space-between;align-items:baseline;font-size:28px;color:#55534d}.bar i{display:none}
+.red,h1,.foot b{font-family:'Covered By Your Grace';font-weight:400;color:#d92032}
+.foot b{font-size:38px}
+.old{font-size:92px;line-height:1.14;letter-spacing:-3px;margin-top:205px}
+.x{text-decoration:line-through;text-decoration-color:#d92032;text-decoration-thickness:11px;text-decoration-skip-ink:none}
+h1{line-height:.92;transform:rotate(-3deg);transform-origin:left}h1 em{font-style:normal;background:linear-gradient(#d92032,#d92032) 0 97%/100% 8px no-repeat}
+.sub{font-size:36px;line-height:1.35}
+.mark{position:absolute;left:26px;top:172px;font-size:88px;color:#d92032;font-family:'Covered By Your Grace';font-weight:400}
+.short{font-size:86px}.long{font-size:70px}.nm{line-height:1.05;letter-spacing:-3px;margin-top:178px}
+.what{font-size:43px;line-height:1.38;margin-top:28px}
+.fix{transform:rotate(-2deg);transform-origin:left}.fix b{font-weight:400;font-size:46px;display:block}.fix p{font-size:84px;line-height:.96;margin-top:6px}
+.ask{margin-top:30px;border-top:3px dashed #aaa69a;padding-top:22px;font-size:33px;line-height:1.35}
+.item .in{display:flex;flex-direction:column;padding-bottom:136px}.art{flex:1;min-height:0;display:flex}.art svg{width:100%;height:100%;display:block}.art:has(svg:empty){visibility:hidden}
+.art{--ink:#d92032;--fill:none;--pop:#d92032;--on:#f6f4ee;margin:26px 0 20px;filter:url(#pen)}
+.row{margin-top:24px;font-size:42px}.row small{font-size:32px;color:#55534d;margin-left:16px}.chips{margin-top:8px}.chips:empty{display:none}.chips span{font-family:'Covered By Your Grace';font-weight:400;color:#d92032;font-size:50px;line-height:1.05;margin-right:34px;display:inline-block;white-space:nowrap}.chips span:before{content:"\2713\00a0"}
+.on-cover{right:40px;bottom:120px;width:300px}
+<!-- == page == -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>$css</style></head><body class="$kind"><svg width="0" height="0" style="position:absolute"><filter id="pen"><feTurbulence type="fractalNoise" baseFrequency=".013" numOctaves="2" seed="$number"/><feDisplacementMap in="SourceGraphic" scale="13"/></filter></svg>$body<div class="top"><span>$logo$brand</span><span>$pill</span></div><div class="foot"><span>page $number/$total</span><span>$next</span></div></body></html>
+<!-- == cover == -->
+<div class="in"><p class="old"><span class="x">$kicker</span></p><h1 style="font-size:176px;margin-top:64px">$title</h1><p class="sub" style="position:absolute;bottom:150px;max-width:800px">$sub</p></div>
+<!-- == tile == -->
+
+<!-- == item == -->
+<div class="mark">$i.</div><div class="in"><p class="nm $length"><span class="x">$name</span></p><p class="what">$what</p><div class="art">$art</div><div class="fix red"><b>$label_how:</b><p>$how</p></div><div class="ask">$label_best: $best</div></div>
+<!-- == end == -->
+<div class="in"><h1 style="font-size:136px;margin-top:150px">$title</h1><p class="sub" style="margin-top:28px">$sub</p>$rows<p class="red" style="margin-top:44px;font-size:60px;line-height:1;transform:rotate(-2deg)">$note</p></div>
+<!-- == row == -->
+<div class="row">$label<small>$note</small><div class="chips">$chips</div></div>
+<!-- == chip == -->
+<span>$name</span>

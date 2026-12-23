@@ -1,0 +1,102 @@
+{
+  "brand": {
+    "name": "Behind the Tap",
+    "logo": "../../example/logo.png",
+    "accent": "#2F6BFF"
+  },
+  "tag": "Building",
+  "unit": "Stop",
+  "labels": [
+    "Do this",
+    "You are done when"
+  ],
+  "cover": {
+    "kicker": "Road trip for founders",
+    "title": "Idea to<br>first <em>10<br>users</em>",
+    "sub": "5 stops. No shortcuts."
+  },
+  "items": [
+    {
+      "name": "Pick one person",
+      "color": "#2F6BFF",
+      "color2": "#6E9BFF",
+      "sticker": "who",
+      "what": "Not \"everyone\". One kind of person with one annoying problem.",
+      "how": "Write their job and their problem in one line.",
+      "best": "you can name three of them",
+      "art": ""
+    },
+    {
+      "name": "Talk to five",
+      "color": "#E5484D",
+      "color2": "#F27A7E",
+      "sticker": "ask",
+      "what": "Ask what they do today. Do not pitch your idea yet.",
+      "how": "Ask: \"Show me how you did it last time.\"",
+      "best": "two share the same pain",
+      "art": ""
+    },
+    {
+      "name": "Build one thing",
+      "color": "#12A150",
+      "color2": "#3FC57A",
+      "sticker": "small",
+      "what": "One screen that fixes one problem. Skip the settings page.",
+      "how": "Cut your feature list until it hurts.",
+      "best": "a stranger can finish it",
+      "art": ""
+    },
+    {
+      "name": "Hand it over",
+      "color": "#7C4DFF",
+      "color2": "#A483FF",
+      "sticker": "watch",
+      "what": "Sit next to them while they use it. Stay quiet.",
+      "how": "Write down every place where they stop.",
+      "best": "they finish without help",
+      "art": ""
+    },
+    {
+      "name": "Ask for the next",
+      "color": "#D9650B",
+      "color2": "#F28C3B",
+      "sticker": "grow",
+      "what": "Your best new users already know your first ones.",
+      "how": "Ask each user: \"Who else has this problem?\"",
+      "best": "ten people use it weekly",
+      "art": ""
+    }
+  ],
+  "end": {
+    "title": "You made<br><em>it to 10</em>",
+    "sub": "Now do the trip again, faster.",
+    "rows": [
+      {
+        "label": "This week",
+        "note": "stops 1 and 2",
+        "items": [
+          1,
+          2
+        ]
+      },
+      {
+        "label": "This month",
+        "note": "stops 3 and 4",
+        "items": [
+          3,
+          4
+        ]
+      },
+      {
+        "label": "Every week",
+        "note": "stop 5",
+        "items": [
+          5
+        ]
+      }
+    ],
+    "note": "Save this. Which stop are you at?"
+  },
+  "caption": "From an idea to your first 10 users, in 5 stops.\n\n1. Pick one person, not \"everyone\"\n2. Talk to five people before you build\n3. Build one thing that fixes one problem\n4. Hand it over and watch quietly\n5. Ask each user who else needs it\n\nWhich stop are you at?\n\nSave this so you can find it later.\nFollow Behind the Tap for more like this.\n\n#buildinpublic #indiehackers #saas #startup #solofounder #sideproject #appdevelopment #founders\n",
+  "template": "roadtrip"
+}
