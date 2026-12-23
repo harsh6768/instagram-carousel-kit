@@ -7,6 +7,7 @@
     python3 carousel.py make my-post --template night   try another design
     python3 carousel.py mascots                         list the mascots and colours
     python3 carousel.py pick                            choose a style, mascot and colour on a page
+    python3 carousel.py pick --site my-site             save that page as a website, for GitHub Pages
     python3 carousel.py make my-post --mascot frog --mascot-color pink --mascot-look 3d
     python3 carousel.py make my-post --mascot none      the same post with no character
 
@@ -246,7 +247,17 @@ def cmd_mascots(args):
 def cmd_pick(args):
     """Open a page to choose a style and a mascot by looking at them. It gives the command to copy."""
     colours, page = [mascots.CLASSIC, *mascots.COLOURS], HERE / "picker"
+    pictures, example = "../mascots3d", "../docs/startup-jobs.webp"
+    if args.site:
+        page = Path(args.site).resolve()
+        shutil.copytree(HERE / "picker", page, dirs_exist_ok=True)
+        shutil.copytree(HERE / "mascots3d", page / "mascots3d", dirs_exist_ok=True)
+        shutil.copy(HERE / "docs" / "startup-jobs.webp", page)
+        (page / ".nojekyll").touch()  # so GitHub Pages serves the files as they are
+        pictures, example = "mascots3d", "startup-jobs.webp"
     data = {
+        "pictures": pictures,
+        "example": example,
         "templates": template_names(),
         "covers": [f.stem for f in (page / "covers").glob("*.webp")],
         "mascots": mascots.NAMES,
@@ -255,6 +266,9 @@ def cmd_pick(args):
     }
     (page / "data.js").write_text("window.DATA = " + json.dumps(data), encoding="utf-8")
     url = (page / "index.html").as_uri()
+    if args.site:
+        print(f"The website is in {page}")
+        return
     if not args.no_open:
         webbrowser.open(url)
     print(f"Choose on this page, then copy the command it shows:\n{url}")
@@ -322,6 +336,7 @@ def main():
     commands.add_parser("mascots", help="list the mascots and their colours").set_defaults(run=cmd_mascots)
     pick = commands.add_parser("pick", help="choose a style, mascot and colour on a page in your browser")
     pick.add_argument("--no-open", action="store_true", help="only print the address of the page")
+    pick.add_argument("--site", metavar="FOLDER", help="save the page as a website in this folder")
     pick.set_defaults(run=cmd_pick)
     new = commands.add_parser("new", help="start a post from the starter deck")
     new.add_argument("folder")

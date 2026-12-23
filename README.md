@@ -4,6 +4,29 @@ Write one `deck.json`, pick a template, and get Instagram slides (1080x1350 PNG)
 
 You need Python 3.8+ and Google Chrome. There is nothing else to install.
 
+**[Try the picker in your browser](https://harsh6768.github.io/instagram-carousel-kit/)**: choose a style, a mascot and a colour, type your topic, and copy the command.
+
+## Example post
+
+![Five slides about websites to get hired by a startup](docs/startup-jobs.webp)
+
+In Claude Code, a prompt like this makes a post like the one above:
+
+```
+/instagram-carousel rivet 3 websites to get hired by a startup, with the frog in 2d
+```
+
+You can say more about what you want, too:
+
+```
+/instagram-carousel rivet 3 websites to get hired by a startup, with the frog in 2d.
+It is for developers looking for their first startup job. For each site, show a real
+screenshot and 3 short points, and check every number on the site today.
+End with 3 tips to follow before you apply.
+```
+
+The finished deck is in [`examples/startup-jobs`](examples/startup-jobs). Make it yourself with `python3 carousel.py make examples/startup-jobs`. Its facts were checked on 23 December 2026, so check them again before you use them.
+
 ## Commands
 
 | Command | What it does |
@@ -60,7 +83,7 @@ There are 13 robot animals. Each comes in its own colours (`classic`) or in lila
 
 ![The 13 mascots in 3D, in every colour](docs/mascots-3d.png)
 
-To choose by looking, run `python3 carousel.py pick`. It opens a page on your computer where you click a style, a mascot, a colour and 2D or 3D, then copy the command.
+To choose by looking, run `python3 carousel.py pick`. It opens a page on your computer where you click a style, a mascot, a colour and 2D or 3D, then copy the command. The same page is [online](https://harsh6768.github.io/instagram-carousel-kit/).
 
 ![The picker page](docs/picker.png)
 
@@ -106,4 +129,4 @@ The first word picks the template. You can also name a mascot, a colour, and 2d 
 
 ## Licence
 
-The code and templates are under the [MIT licence](LICENSE). The fonts are under the SIL Open Font License, in `fonts/licenses/`. The Behind the Tap name and logo in `example/` belong to their owner and are not covered: use your own.
+The code and templates are under the [MIT licence](LICENSE). The fonts are under the SIL Open Font License, in `fonts/licenses/`. The Behind the Tap name and logo in `example/` belong to their owner and are not covered: use your own. The website screenshots in `examples/` belong to the websites they show.

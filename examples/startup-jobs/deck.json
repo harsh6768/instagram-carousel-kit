@@ -1,0 +1,93 @@
+{
+  "template": "rivet",
+  "brand": {
+    "name": "",
+    "accent": "#1A3FD6"
+  },
+  "tag": "",
+  "unit": "Site",
+  "cover": {
+    "kicker": "",
+    "title": "3 websites to<br><em>get hired by</em><br>a startup",
+    "sub": "No big company name needed on your CV."
+  },
+  "items": [
+    {
+      "name": "Wellfound",
+      "color": "#1A3FD6",
+      "color2": "#4A6BEA",
+      "sticker": "",
+      "what": "Tired of forms nobody reads?",
+      "how": "Apply directly to founders",
+      "best": "130K+ remote and local jobs",
+      "points": [
+        "Apply directly to founders",
+        "130K+ remote and local jobs",
+        "Pay shown on many jobs"
+      ],
+      "link": "wellfound.com/jobs",
+      "shot": "wf.png",
+      "source": "their website, 23 December 2026"
+    },
+    {
+      "name": "Work at a Startup",
+      "color": "#1A3FD6",
+      "color2": "#4A6BEA",
+      "sticker": "",
+      "what": "Want to join a Y Combinator startup?",
+      "how": "One profile, many companies",
+      "best": "Hundreds of startups hiring",
+      "points": [
+        "One profile, many companies",
+        "Hundreds of startups hiring",
+        "Many roles are in the US"
+      ],
+      "link": "workatastartup.com",
+      "shot": "yc.png",
+      "source": "their website, 23 December 2026"
+    },
+    {
+      "name": "Remote OK",
+      "color": "#1A3FD6",
+      "color2": "#4A6BEA",
+      "sticker": "",
+      "what": "Want to work from anywhere?",
+      "how": "2,300+ developer jobs today",
+      "best": "Filter by location and pay",
+      "points": [
+        "2,300+ developer jobs today",
+        "Filter by location and pay",
+        "Some salaries need Premium"
+      ],
+      "link": "remoteok.com",
+      "shot": "rok.png",
+      "source": "their website, 23 December 2026"
+    }
+  ],
+  "end": {
+    "title": "Before you<br><em>hit apply</em>",
+    "sub": "",
+    "rows": [
+      {
+        "label": "Check the location",
+        "note": "\"Remote\" can still mean one country only.",
+        "items": []
+      },
+      {
+        "label": "Show one live project",
+        "note": "A working link beats a long CV.",
+        "items": []
+      },
+      {
+        "label": "Write to the founder",
+        "note": "Two lines on what you would fix first.",
+        "items": []
+      }
+    ],
+    "note": "<em>Save this</em> for your job hunt.<br>Where did you find your job?"
+  },
+  "caption": "At a small startup, your message can go straight to the founder.\n\n1. Wellfound: 130K+ remote and local startup jobs, and you can apply directly to founders.\n2. Work at a Startup: one profile for hundreds of Y Combinator startups. Many roles are in the US, so check the location first.\n3. Remote OK: 2,300+ developer jobs on the day we checked. Some salaries are only visible with Premium.\n\nBefore you apply, check where the company can hire. \"Remote\" sometimes means remote inside one country.\n\nSave this for your job hunt. Where did you find your last job?\n\n(Not sponsored. Details checked on 23 December 2026.)\n\n#remotejobs #startupjobs #webdeveloper #jobsearch\n",
+  "mascot": "frog",
+  "mascot_color": "classic",
+  "mascot_look": "2d"
+}
